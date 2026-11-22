@@ -78,6 +78,10 @@ function checkPage(file, lang, path) {
       [].concat(n.sameAs || []).forEach((u) => { if (!isAbs(u)) E(`${tag} sameAs not absolute: ${u}`); });
       if (n['@id'] && !n['@id'].startsWith(SITE_URL)) E(`${tag} @id outside SITE_URL: ${n['@id']}`);
     });
+    const profile = nodes.find((n) => n['@type'] === 'ProfilePage');
+    if (profile && !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(Z|[+-]\d{2}:\d{2})$/.test(profile.dateModified || '')) {
+      E(`${tag} ProfilePage dateModified must be ISO 8601 DateTime with timezone: ${profile.dateModified}`);
+    }
     const person = nodes.find((n) => n['@type'] === 'Person');
     const expectSame = ['https://www.linkedin.com/in/rifqyhazim/', 'https://github.com/rifqyhazim22', 'https://www.upwork.com/freelancers/~01e5a18464e476bfa5'];
     if (JSON.stringify(person.sameAs) !== JSON.stringify(expectSame)) E(`${tag} Person.sameAs ${JSON.stringify(person.sameAs)}`);

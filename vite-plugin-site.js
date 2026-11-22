@@ -13,7 +13,10 @@ import { dict, applyDict, SEO } from './src/i18n.js';
 import { renderStatic } from './src/render-content.js';
 import { PROJECTS, JOURNEY, CONTACT, FLAGS, DOWNLOADS, FAQ, orgName } from './src/content.js';
 
-const BUILD_DATE = new Date().toISOString().slice(0, 10);
+const BUILD_INSTANT = new Date();
+const BUILD_DATE = BUILD_INSTANT.toISOString().slice(0, 10);
+// GSC ProfilePage rich results reject date-only YYYY-MM-DD; ISO 8601 DateTime with timezone is required.
+const BUILD_DATETIME = BUILD_INSTANT.toISOString().replace(/\.\d{3}Z$/, 'Z');
 // Unique per build: baked into the bundle (__BUILD_ID__) and written to /version.json for the auto-update check.
 const BUILD_ID = [(process.env.VERCEL_GIT_COMMIT_SHA || '').slice(0, 7), Date.now().toString(36)].filter(Boolean).join('-');
 const url = (p = '/') => SITE_URL + p;
@@ -47,7 +50,7 @@ function jsonLd(l) {
   };
   const graph = [
     { '@type': 'WebSite', '@id': website, url: url('/'), name: 'Rifqy Hazim', inLanguage: ['id-ID', 'en-US'], publisher: { '@id': person } },
-    { '@type': 'ProfilePage', '@id': `${page}#profilepage`, url: page, name: SEO[l].title, description: SEO[l].desc, inLanguage: inLang, isPartOf: { '@id': website }, mainEntity: { '@id': person }, about: { '@id': person }, dateModified: BUILD_DATE, hasPart: [...projects.map((p) => ({ '@id': p['@id'] })), { '@id': faqId }] },
+    { '@type': 'ProfilePage', '@id': `${page}#profilepage`, url: page, name: SEO[l].title, description: SEO[l].desc, inLanguage: inLang, isPartOf: { '@id': website }, mainEntity: { '@id': person }, about: { '@id': person }, dateModified: BUILD_DATETIME, hasPart: [...projects.map((p) => ({ '@id': p['@id'] })), { '@id': faqId }] },
     {
       '@type': 'Person', '@id': person, name: 'Rifqy Hazim', url: url('/'), image: url(OG_IMG[l]),
       description: PERSON_DESC[l], address: { '@type': 'PostalAddress', addressLocality: LOCATION.locality, addressCountry: LOCATION.country }, jobTitle: ['Ads & E-commerce Specialist', 'AI Agent Orchestrator'], email: `mailto:${CONTACT.email}`,
