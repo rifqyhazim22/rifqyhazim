@@ -49,7 +49,7 @@ const go = (p, id) => p.evaluate((id) => { const y = document.getElementById(id)
   await p.click('[data-project] >> nth=1'); await p.waitForTimeout(1600); await p.goBack(); await p.waitForFunction(() => document.getElementById('detail').hidden, null, { timeout: 5000 }).catch(() => {}); s = await st(p); ok('browser back closes detail', s.hidden, JSON.stringify(s));
   await p.click('[data-project] >> nth=2'); await p.waitForTimeout(1600);
   const cLinks = await p.evaluate(() => ({ n: document.querySelectorAll('#dLinks a').length, hidden: document.getElementById('dLinksRow').hidden, text: document.getElementById('dRes').innerText }));
-  ok('MediMart detail has no demo or repo links', cLinks.n === 0 && cLinks.hidden && !/demo|repo/i.test(cLinks.text), JSON.stringify(cLinks));
+  ok('marketplace detail has no demo or repo links', cLinks.n === 0 && cLinks.hidden && !/demo|repo/i.test(cLinks.text), JSON.stringify(cLinks));
   await p.click('#dNext'); await p.waitForTimeout(1500); s = await st(p); ok('next project cycles to A', s.hash === '#proyek/a');
   await p.click('#dBack'); await p.waitForFunction(() => document.getElementById('detail').hidden, null, { timeout: 5000 }).catch(() => {}); s = await st(p); ok('back button closes detail', s.hidden, JSON.stringify(s));
   await p.goto('about:blank'); await p.goto('http://127.0.0.1:4173/#proyek/b'); await p.waitForSelector('#preloader', { state: 'detached', timeout: 90000 }); await p.waitForTimeout(2500);
@@ -69,7 +69,7 @@ const go = (p, id) => p.evaluate((id) => { const y = document.getElementById(id)
   // lang
   await p.click('.site-header [data-lang-btn="en"]'); await p.waitForTimeout(700);
   const en = await p.evaluate(() => ({ lang: document.documentElement.lang, nav: document.querySelector('.nav a[href="#proyek"]').textContent, card: document.querySelector('[data-pc="a.lead"]').textContent, jkt: document.querySelector('.tc-jkt').textContent }));
-  ok('EN switch: lang attr, nav, content, Jakarta line', en.lang === 'en' && en.nav === 'projects' && /3\.20×/.test(en.card) && /In Jakarta: \d{1,2}:\d\d (AM|PM) WIB/.test(en.jkt), JSON.stringify(en));
+  ok('EN switch: lang attr, nav, content, Jakarta line', en.lang === 'en' && en.nav === 'projects' && /22\.2×/.test(en.card) && /In Jakarta: \d{1,2}:\d\d (AM|PM) WIB/.test(en.jkt), JSON.stringify(en));
   await p.click('.site-header [data-lang-btn="id"]'); await p.waitForTimeout(500);
   // mailto + CV flag
   const m = await p.evaluate(() => ({ mail: [...document.querySelectorAll('a[href^="mailto:"]')].map((a) => a.getAttribute('href')),
@@ -82,12 +82,12 @@ const go = (p, id) => p.evaluate((id) => { const y = document.getElementById(id)
   await go(p, 'ngobrol'); await p.waitForTimeout(1500);
   const [dl] = await Promise.all([p.waitForEvent('download', { timeout: 15000 }), p.click('[data-dl="contact"] a[data-dl-key="cv"]')]);
   const fpath = await dl.path(); const size = (await import('node:fs')).statSync(fpath).size;
-  ok('clicking Unduh CV downloads CV-Rifqy-Hazim-2026.pdf', dl.suggestedFilename() === 'CV-Rifqy-Hazim-2026.pdf' && size === 889315, `${dl.suggestedFilename()} ${size}B`);
+  ok('clicking Unduh CV downloads CV-Rifqy-Hazim-2026.pdf', dl.suggestedFilename() === 'CV-Rifqy-Hazim-2026.pdf' && size === 201494, `${dl.suggestedFilename()} ${size}B`);
   const pdfResp = await p.request.get('http://127.0.0.1:4173/cv/CV-Rifqy-Hazim-2026.pdf');
   ok('CV served 200 application/pdf', pdfResp.status() === 200 && pdfResp.headers()['content-type'] === 'application/pdf', `${pdfResp.status()} ${pdfResp.headers()['content-type']}`);
   const [dl2] = await Promise.all([p.waitForEvent('download', { timeout: 15000 }), p.click('[data-dl="contact"] a[data-dl-key="porto"]')]);
   const size2 = (await import('node:fs')).statSync(await dl2.path()).size;
-  ok('clicking Unduh Portofolio downloads Portofolio-Rifqy-Hazim-2026.pdf', dl2.suggestedFilename() === 'Portofolio-Rifqy-Hazim-2026.pdf' && size2 === 10728193, `${dl2.suggestedFilename()} ${size2}B`);
+  ok('clicking Unduh Portofolio downloads Portofolio-Rifqy-Hazim-2026.pdf', dl2.suggestedFilename() === 'Portofolio-Rifqy-Hazim-2026.pdf' && size2 === 346203, `${dl2.suggestedFilename()} ${size2}B`);
   const pr2 = await p.request.get('http://127.0.0.1:4173/portofolio/Portofolio-Rifqy-Hazim-2026.pdf');
   ok('Portfolio served 200 application/pdf', pr2.status() === 200 && pr2.headers()['content-type'] === 'application/pdf', `${pr2.status()} ${pr2.headers()['content-type']}`);
   await p.click('.site-header [data-lang-btn="en"]'); await p.waitForTimeout(600);

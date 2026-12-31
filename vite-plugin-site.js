@@ -11,7 +11,7 @@ import { SITE_URL, GOOGLE_SITE_VERIFICATION, BING_SITE_VERIFICATION, YANDEX_VERI
 import { securityHeaders, vercelConfig } from './security-headers.js';
 import { dict, applyDict, SEO } from './src/i18n.js';
 import { renderStatic } from './src/render-content.js';
-import { PROJECTS, JOURNEY, CONTACT, FLAGS, DOWNLOADS, FAQ, orgName } from './src/content.js';
+import { PROJECTS, JOURNEY, CONTACT, FLAGS, DOWNLOADS, FAQ, orgName, profileLinks } from './src/content.js';
 
 const BUILD_INSTANT = new Date();
 const BUILD_DATE = BUILD_INSTANT.toISOString().slice(0, 10);
@@ -23,15 +23,15 @@ const url = (p = '/') => SITE_URL + p;
 const PAGE = { id: '/', en: '/en/' };
 // Keyword strategy (KEYWORDS.md): topics Rifqy verifiably works on, in English (schema.org text values).
 // Every item maps to the verified content: tools t1–t6, project A context, journey role "Prompt & Context Engineer".
-const KNOWS_ABOUT = ['Shopee Ads (Product Ads)', 'Tokopedia/TikTok GMV Max', 'Marketplace advertising', 'E-commerce operations', 'ROAS analysis from invoices',
-  'AI agent orchestration', 'Prompt engineering', 'Context engineering', 'Automated routines', 'Google Sheets', 'Full-stack web development'];
-const PROJECT_KEYWORDS = { a: 'Shopee Ads, Tokopedia/TikTok GMV Max, marketplace advertising, ROAS, e-commerce', b: 'AI agent orchestration, AI agent team, automated routines, Google Sheets, marketplace operations', c: 'full-stack e-commerce, online pharmacy marketplace, realtime chat' };
-const PERSON_DESC = { id: 'Ads & E-commerce Specialist (spesialis iklan marketplace: iklan Shopee dan GMV Max Tokopedia/TikTok) dan AI Agent Orchestrator, berbasis di Jakarta, Indonesia.', en: 'Ads & E-commerce Specialist (marketplace ads specialist: Shopee Ads and Tokopedia/TikTok GMV Max) and AI Agent Orchestrator, based in Jakarta, Indonesia.' };
+const KNOWS_ABOUT = ['Shopee Ads', 'Tokopedia/TikTok GMV Max', 'Meta Ads (CPAS)', 'Google Ads', 'Google Workspace automation', 'Marketplace advertising', 'E-commerce operations', 'ROAS analysis from invoices',
+  'AI agent orchestration', 'Prompt engineering', 'Context engineering', 'Automated routines'];
+const PROJECT_KEYWORDS = { a: 'Shopee Ads, AI agents, ROAS, marketplace advertising', b: 'AI agent orchestration, Google Workspace, automated routines, ZDR', c: 'Shopee Ads, Tokopedia/TikTok GMV Max, marketplace advertising, ROAS, e-commerce' };
+const PERSON_DESC = { id: 'Ads & E-commerce Specialist dan AI Agent Orchestrator. Operasional Google Workspace dan platform iklan dijalankan AI agent. Berbasis di Jakarta, Indonesia.', en: 'Ads & E-commerce Specialist and AI Agent Orchestrator. Google Workspace and ad-platform operations run by AI agents. Based in Jakarta, Indonesia.' };
 // Location: city + country only (general location only). Never a street, postal code or phone.
 const LOCATION = { locality: 'Jakarta', country: 'ID', label: 'Jakarta, Indonesia' };
 const OG_IMG = { id: '/og-image.png', en: '/og-image-en.png' }; // share images (1200×630), one per language
 const attr = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const sameAs = CONTACT.links.filter((x) => !x.flag || FLAGS[x.flag]).map((x) => x.href);
+const sameAs = profileLinks().map((x) => x.href);
 
 function jsonLd(l) {
   const page = url(PAGE[l]), person = url('/#person'), website = url('/#website'), inLang = l === 'en' ? 'en-US' : 'id-ID';
@@ -144,13 +144,13 @@ const llms = () => {
   return `# Rifqy Hazim\n\n> Ads & E-commerce Specialist · AI Agent Orchestrator. ${en['now.s1']}${FLAGS.freelanceLine ? ' ' + en['now.s2'] : ''}\n\n`
     + `Based in: ${LOCATION.label}\n\n`
     + `Website: ${url('/')} (Indonesian) · ${url('/en/')} (English)\n\n## Expertise\n${KNOWS_ABOUT.map((k) => `- ${k}`).join('\n')}\n\n## Selected projects\n`
-    + P.map((p) => `- **${p.en.title}** (${p.year}): ${p.en.lead}${p.links ? ' ' + p.links.map(([n, h]) => `[${n}](${h})`).join(' · ') : ''}`).join('\n')
+    + P.map((p) => { const links = p.links?.en || p.links; return `- **${p.en.title}** (${p.year}): ${p.en.lead}${Array.isArray(links) ? ' ' + links.map(([n, h]) => `[${n}](${h})`).join(' · ') : ''}`; }).join('\n')
     + `\n\n## How I work\n` + ['w1', 'w2', 'w3'].map((k) => `- **${en[k + '.h']}**: ${en[k + '.p']}`).join('\n')
     + `\n\n## FAQ\n` + FAQ.map((f) => `- **${f.q.en}** ${f.a.en}`).join('\n')
     + `\n\n## Journey\n` + JOURNEY.map((j) => j.role && j.type
       ? `- ${j.role.en} · ${orgName(j, 'en')} · ${j.type.en} · ${j.yr.en}`
       : `- ${j.yr.en}: ${orgName(j, 'en')}${j.role ? ` (${j.role.en})` : ''}`).join('\n')
-    + `\n\n## Contact & profiles\n- Email: ${CONTACT.email}\n` + CONTACT.links.filter((x) => !x.flag || FLAGS[x.flag]).map((x) => `- [${x.label}](${x.href})`).join('\n')
+    + `\n\n## Contact & profiles\n- Email: ${CONTACT.email}\n` + profileLinks().map((x) => `- [${x.label}](${x.href})`).join('\n')
     + (dl.length ? '\n' + dl.join('\n') : '') + '\n';
 };
 const notFound = () => `<!doctype html>
