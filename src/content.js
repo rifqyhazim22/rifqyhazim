@@ -166,8 +166,8 @@ export const JOURNEY = [
   { yr: { id: 'Sep 2024 – Apr 2026', en: 'Sep 2024 – Apr 2026' }, org: 'Tiga Pilar', role: { id: 'Strategy & Networking / Vice Director / Marketing Executive', en: 'Strategy & Networking / Vice Director / Marketing Executive' } },
   { yr: { id: 'Apr – Mei 2025', en: 'Apr – May 2025' }, org: 'Lautan Berlian Utama Motors (Mitsubishi)', role: { id: 'Intern Sales Consultant', en: 'Intern Sales Consultant' } },
   { yr: { id: 'Jul – 10 Nov 2025', en: 'Jul – 10 Nov 2025' }, org: 'The Social Linked', role: { id: 'AI Content Creator · Prompt & Context Engineer', en: 'AI Content Creator · Prompt & Context Engineer' } },
+  { yr: { id: 'Jul 2025 – sekarang', en: 'Jul 2025 – present' }, org: { id: 'Sistem multi-agen AI', en: 'Multi-agent AI system' }, role: { id: 'AI Agent Orchestration & Governance', en: 'AI Agent Orchestration & Governance' }, now: true },
   { yr: { id: 'Jan – Mar 2026', en: 'Jan – Mar 2026' }, org: 'Hacktiv8 Full Stack Developer Bootcamp', role: { id: 'Sertifikat partisipasi', en: 'Participation certificate' } },
   { yr: { id: 'Apr 2026 – sekarang', en: 'Apr 2026 – present' }, org: 'Tiga Pilar', role: { id: 'Ads & E-commerce Specialist', en: 'Ads & E-commerce Specialist' }, type: { id: 'Freelance', en: 'Freelance' }, now: true },
-  { yr: { id: 'Apr 2026 – sekarang', en: 'Apr 2026 – present' }, org: { id: 'Sistem multi-agen AI', en: 'Multi-agent AI system' }, role: { id: 'AI Agent Orchestration & Governance', en: 'AI Agent Orchestration & Governance' }, now: true },
   { yr: { id: 'Nov 2026 – sekarang', en: 'Nov 2026 – present' }, org: 'The Circle Digital (TCD)', role: { id: 'Ads Operation', en: 'Ads Operation' }, type: { id: 'Full-time · Hybrid', en: 'Full-time · Hybrid' }, now: true },
 ];
