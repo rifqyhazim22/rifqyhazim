@@ -1,6 +1,6 @@
 // Puts the verified content (content.js) into the page and keeps it in sync with ID/EN.
 // Structure is built once (so scroll reveals keep their state); only text is swapped on a language change.
-import { FLAGS, CONTACT, PROJECTS, JOURNEY, DOWNLOADS, FAQ, orgName } from './content.js';
+import { FLAGS, PROJECTS, JOURNEY, DOWNLOADS, FAQ, orgName, profileLinks } from './content.js';
 import { lang, onLang, dict } from './i18n.js';
 
 const esc = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -44,6 +44,7 @@ const ICONS = {
   linkedin: '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg>',
   github: '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>',
   upwork: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 6v6a4 4 0 0 0 8 0V9m0 0c1 4 3 7 6 7a3.5 3.5 0 0 0 0-7c-2.5 0-4 2-5 5l-2 7"/></svg>',
+  instagram: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>',
 };
 
 function renderText(l = lang(), doc = document) {
@@ -76,8 +77,8 @@ export function renderStatic(doc, l) {
     + `<span class="role"><span class="jr-org">${esc(orgName(j, l))}</span>${j.type ? ' <span class="jr-type mono"></span>' : ''}${j.now ? ' <span class="jr-now mono"></span>' : ''}${j.role ? '<span class="jr-role"></span>' : ''}</span></li>`).join('');
   const faqList = doc.getElementById('faqList');
   if (faqList) faqList.innerHTML = FAQ.map((f, i) => `<div class="faq-item" data-reveal><h3 class="faq-q serif">${esc(f.q[l])}</h3><p class="faq-a">${esc(f.a[l])}</p></div>`).join('');
-  doc.getElementById('profileLinks').innerHTML = CONTACT.links.filter((x) => !x.flag || FLAGS[x.flag])
-    .map((x) => `<li><a class="profile-link" href="${x.href}" target="_blank" rel="me noopener noreferrer" data-cursor="link">${ICONS[x.key]}<span>${x.label}</span><span class="arr" aria-hidden="true">↗</span></a></li>`).join('');
+  doc.getElementById('profileLinks').innerHTML = profileLinks()
+    .map((x) => `<li><a class="profile-link" href="${x.href}" target="_blank" rel="me noopener noreferrer" data-cursor="link"${x.aria ? ` aria-label="${x.aria}"` : ''}>${ICONS[x.key]}<span>${x.label}</span><span class="arr" aria-hidden="true">↗</span></a></li>`).join('');
   renderText(l, doc);
 }
 

@@ -50,7 +50,7 @@ function checkPage(file, lang, path) {
   });
   // critical content present in the static HTML (no JS)
   const text = d.body.textContent.replace(/\s+/g, ' ');
-  const must = ['Rifqy', 'Ads & E-commerce Specialist · AI Agent Orchestrator', 'MediMart', 'Tiga Pilar Utama Karya Sentosa', 'The Circle Digital (TCD)', 'Ads Operation', 'UIN Syarif Hidayatullah Jakarta', 'rifqyhazim22@gmail.com', 'LinkedIn', 'GitHub', PROJECTS.a[lang].title, PROJECTS.b[lang].title, PROJECTS.c[lang].title, lang === 'en' ? 'Based in Jakarta, Indonesia' : 'Berbasis di Jakarta, Indonesia', lang === 'en' ? 'Download Portfolio' : 'Unduh Portofolio'];
+  const must = ['Rifqy', 'Ads & E-commerce Specialist · AI Agent Orchestrator', 'Shopee Ads', 'Tiga Pilar Utama Karya Sentosa', 'The Circle Digital (TCD)', 'Ads Operation', 'UIN Syarif Hidayatullah Jakarta', 'rifqyhazim22@gmail.com', 'LinkedIn', 'GitHub', '@rifqyhazim._', PROJECTS.a[lang].title, PROJECTS.b[lang].title, PROJECTS.c[lang].title, lang === 'en' ? 'Based in Jakarta, Indonesia' : 'Berbasis di Jakarta, Indonesia', lang === 'en' ? 'Download Portfolio' : 'Unduh Portofolio'];
   must.push(lang === 'en' ? 'FAQ' : 'Tanya jawab', lang === 'en' ? 'Who is Rifqy?' : 'Siapa Rifqy?');
   must.forEach((m) => { if (!text.includes(m)) E(`${tag} static HTML is missing "${m}"`); });
   FORBID.forEach((r) => { if (r.test(text) || r.test(d.head.innerHTML)) E(`${tag} forbidden copy ${r}`); });
@@ -83,7 +83,7 @@ function checkPage(file, lang, path) {
       E(`${tag} ProfilePage dateModified must be ISO 8601 DateTime with timezone: ${profile.dateModified}`);
     }
     const person = nodes.find((n) => n['@type'] === 'Person');
-    const expectSame = ['https://www.linkedin.com/in/rifqyhazim/', 'https://github.com/rifqyhazim22', 'https://www.upwork.com/freelancers/~01e5a18464e476bfa5'];
+    const expectSame = ['https://www.linkedin.com/in/rifqyhazim/', 'https://github.com/rifqyhazim22', 'https://www.upwork.com/freelancers/~01e5a18464e476bfa5', 'https://www.instagram.com/rifqyhazim._'];
     if (JSON.stringify(person.sameAs) !== JSON.stringify(expectSame)) E(`${tag} Person.sameAs ${JSON.stringify(person.sameAs)}`);
     // location: city + country only, never a street, postal code or phone (privacy rule)
     const ad = person.address || {};
