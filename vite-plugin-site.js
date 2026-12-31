@@ -144,7 +144,7 @@ const llms = () => {
   return `# Rifqy Hazim\n\n> Ads & E-commerce Specialist · AI Agent Orchestrator. ${en['now.s1']}${FLAGS.freelanceLine ? ' ' + en['now.s2'] : ''}\n\n`
     + `Based in: ${LOCATION.label}\n\n`
     + `Website: ${url('/')} (Indonesian) · ${url('/en/')} (English)\n\n## Expertise\n${KNOWS_ABOUT.map((k) => `- ${k}`).join('\n')}\n\n## Selected projects\n`
-    + P.map((p) => `- **${p.en.title}** (${p.year}): ${p.en.lead}${p.links ? ' ' + p.links.map(([n, h]) => `[${n}](${h})`).join(' · ') : ''}`).join('\n')
+    + P.map((p) => { const links = p.links?.en || p.links; return `- **${p.en.title}** (${p.year}): ${p.en.lead}${Array.isArray(links) ? ' ' + links.map(([n, h]) => `[${n}](${h})`).join(' · ') : ''}`; }).join('\n')
     + `\n\n## How I work\n` + ['w1', 'w2', 'w3'].map((k) => `- **${en[k + '.h']}**: ${en[k + '.p']}`).join('\n')
     + `\n\n## FAQ\n` + FAQ.map((f) => `- **${f.q.en}** ${f.a.en}`).join('\n')
     + `\n\n## Journey\n` + JOURNEY.map((j) => j.role && j.type

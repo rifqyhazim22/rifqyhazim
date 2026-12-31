@@ -4,7 +4,7 @@ Source for **https://rifqyhazim.vercel.app**, the personal portfolio of Rifqy Ha
 
 ## Current roles
 
-- **Tiga Pilar Utama Karya Sentosa** — Ads & E-commerce Specialist · Freelance · Apr 2026 – present
+- **Tiga Pilar** — Ads & E-commerce Specialist · Freelance · Apr 2026 – present
 - **The Circle Digital (TCD)** — Ads Operation · Full-time · Hybrid · Nov 2026 – present
 
 Instagram: set `INSTAGRAM_HANDLE` in `src/content.js`. Leave it empty to hide the button. Current handle: `rifqyhazim._`.

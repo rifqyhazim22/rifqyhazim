@@ -1,14 +1,15 @@
 // Puts the verified content (content.js) into the page and keeps it in sync with ID/EN.
 // Structure is built once (so scroll reveals keep their state); only text is swapped on a language change.
-import { FLAGS, PROJECTS, JOURNEY, DOWNLOADS, FAQ, orgName, profileLinks } from './content.js';
+import { FLAGS, PROJECTS, JOURNEY, DOWNLOADS, FAQ, orgName, profileLinks, AGENT_SYSTEM_URL } from './content.js';
 import { lang, onLang, dict } from './i18n.js';
+
 
 const esc = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const ul = (items) => `<ul class="d-list">${items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
 const stats = (list) => list.map(([v, l]) => `<li${v.length > 8 ? ' class="wide"' : ''}><b class="mono">${esc(v)}</b><span>${esc(l)}</span></li>`).join('');
 const COLORS = ['var(--teal)', 'var(--butter)', 'var(--coral)', 'var(--lilac)', 'var(--mint)', 'var(--sky)'];
 
-export const project = (key, l = lang()) => ({ ...PROJECTS[key][l], year: PROJECTS[key].year, links: PROJECTS[key].links || [] });
+export const project = (key, l = lang()) => ({ ...PROJECTS[key][l], year: PROJECTS[key].year, links: PROJECTS[key].links?.[l] || PROJECTS[key].links || [] });
 
 /** Fill the detail sheet for one project. */
 export function fillProject(key) {
@@ -45,6 +46,7 @@ const ICONS = {
   github: '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>',
   upwork: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 6v6a4 4 0 0 0 8 0V9m0 0c1 4 3 7 6 7a3.5 3.5 0 0 0 0-7c-2.5 0-4 2-5 5l-2 7"/></svg>',
   instagram: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>',
+  system: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="12" cy="18" r="2.2"/><path d="M8 7.2 10.4 16M16 7.2 13.6 16M8.2 6h7.6"/></svg>',
 };
 
 function renderText(l = lang(), doc = document) {
@@ -77,12 +79,23 @@ export function renderStatic(doc, l) {
     + `<span class="role"><span class="jr-org">${esc(orgName(j, l))}</span>${j.type ? ' <span class="jr-type mono"></span>' : ''}${j.now ? ' <span class="jr-now mono"></span>' : ''}${j.role ? '<span class="jr-role"></span>' : ''}</span></li>`).join('');
   const faqList = doc.getElementById('faqList');
   if (faqList) faqList.innerHTML = FAQ.map((f, i) => `<div class="faq-item" data-reveal><h3 class="faq-q serif">${esc(f.q[l])}</h3><p class="faq-a">${esc(f.a[l])}</p></div>`).join('');
-  doc.getElementById('profileLinks').innerHTML = profileLinks()
-    .map((x) => `<li><a class="profile-link" href="${x.href}" target="_blank" rel="me noopener noreferrer" data-cursor="link"${x.aria ? ` aria-label="${x.aria}"` : ''}>${ICONS[x.key]}<span>${x.label}</span><span class="arr" aria-hidden="true">↗</span></a></li>`).join('');
+  renderProfileLinks(l, doc);
   renderText(l, doc);
+}
+
+function renderProfileLinks(l, doc) {
+  const links = profileLinks();
+  if (AGENT_SYSTEM_URL) links.push({ key: 'system', label: dict[l]['agent.system'], href: AGENT_SYSTEM_URL, aria: dict[l]['agent.system.aria'] });
+  doc.getElementById('profileLinks').innerHTML = links
+    .map((x) => `<li><a class="profile-link" href="${x.href}" target="_blank" rel="me noopener noreferrer" data-cursor="link"${x.aria ? ` aria-label="${x.aria}"` : ''}>${ICONS[x.key] || ''}<span>${x.label}</span><span class="arr" aria-hidden="true">↗</span></a></li>`).join('');
+  doc.querySelectorAll('[data-agent-system]').forEach((a) => {
+    if (!AGENT_SYSTEM_URL) { a.closest('.agent-system')?.setAttribute('hidden', ''); return; }
+    a.setAttribute('href', AGENT_SYSTEM_URL);
+    a.setAttribute('aria-label', dict[l]['agent.system.aria']);
+  });
 }
 
 export function initContent() {
   renderStatic(document, lang());
-  onLang((l) => renderText(l));
+  onLang((l) => { renderProfileLinks(l, document); renderText(l); });
 }

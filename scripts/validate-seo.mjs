@@ -50,8 +50,9 @@ function checkPage(file, lang, path) {
   });
   // critical content present in the static HTML (no JS)
   const text = d.body.textContent.replace(/\s+/g, ' ');
-  const must = ['Rifqy', 'Ads & E-commerce Specialist · AI Agent Orchestrator', 'Shopee Ads', 'Tiga Pilar Utama Karya Sentosa', 'The Circle Digital (TCD)', 'Ads Operation', 'UIN Syarif Hidayatullah Jakarta', 'rifqyhazim22@gmail.com', 'LinkedIn', 'GitHub', '@rifqyhazim._', PROJECTS.a[lang].title, PROJECTS.b[lang].title, PROJECTS.c[lang].title, lang === 'en' ? 'Based in Jakarta, Indonesia' : 'Berbasis di Jakarta, Indonesia', lang === 'en' ? 'Download Portfolio' : 'Unduh Portofolio'];
-  must.push(lang === 'en' ? 'FAQ' : 'Tanya jawab', lang === 'en' ? 'Who is Rifqy?' : 'Siapa Rifqy?');
+  const must = ['Rifqy', 'Ads & E-commerce Specialist · AI Agent Orchestrator', 'Shopee Ads', 'Tiga Pilar', 'The Circle Digital (TCD)', 'Ads Operation', 'UIN Syarif Hidayatullah Jakarta', 'rifqyhazim22@gmail.com', 'LinkedIn', 'GitHub', '@rifqyhazim._', PROJECTS.a[lang].title, PROJECTS.b[lang].title, PROJECTS.c[lang].title, lang === 'en' ? 'Based in Jakarta, Indonesia' : 'Berbasis di Jakarta, Indonesia', lang === 'en' ? 'Download Portfolio' : 'Unduh Portofolio'];
+  must.push(lang === 'en' ? 'FAQ' : 'Tanya jawab', lang === 'en' ? 'Who is Rifqy?' : 'Siapa Rifqy?', lang === 'en' ? 'View My AI Agent System Center' : 'Lihat My AI Agent System Center');
+  if (!html.includes('https://rifqy-ai-agent-system.vercel.app/')) E(`${tag} missing AI Agent System Center link`);
   must.forEach((m) => { if (!text.includes(m)) E(`${tag} static HTML is missing "${m}"`); });
   FORBID.forEach((r) => { if (r.test(text) || r.test(d.head.innerHTML)) E(`${tag} forbidden copy ${r}`); });
   if (/\[[^\]\n]{2,40}\]/.test(text)) E(`${tag} bracket placeholder left: ${text.match(/\[[^\]\n]{2,40}\]/)[0]}`);

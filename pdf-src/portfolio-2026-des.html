@@ -1,0 +1,2248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<title>Portofolio Rifqy Hazim 2026 (Update Des 2026)</title>
+<style>
+  @page {
+    size: A4;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  :root {
+    --navy: #0D213B;
+    --navy-mid: #163357;
+    --teal: #1E6B74;
+    --teal-bright: #258894;
+    --teal-soft: #EBF5F6;
+    --slate-bg: #F5F8FA;
+    --border: #C4DBE0;
+    --border-strong: #2A747E;
+    --text: #1B2838;
+    --muted: #465A70;
+  }
+  body {
+    font-family: 'Plus Jakarta Sans', 'Inter', 'Segoe UI', Arial, sans-serif;
+    color: var(--text);
+    background: #FFFFFF;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    font-size: 9pt;
+    line-height: 1.44;
+  }
+  .page {
+    width: 210mm;
+    height: 297mm;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    display: flex;
+    flex-direction: column;
+    background: #FFFFFF;
+  }
+  .page:last-child {
+    page-break-after: auto;
+  }
+
+  /* ==================== PAGE 1: COVER ==================== */
+  .cover-page {
+    flex-direction: row;
+  }
+  .cover-sidebar {
+    width: 63mm;
+    background: var(--navy);
+    color: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 25mm 8mm 14mm 8mm;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .cover-sidebar::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: var(--teal);
+  }
+  .cover-photo-ring {
+    width: 45mm;
+    height: 45mm;
+    border-radius: 50%;
+    padding: 4px;
+    background: #FFFFFF;
+    box-shadow: 0 0 0 3px var(--teal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cover-photo {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+  }
+  .sidebar-meta {
+    width: 100%;
+    border-top: 1px solid rgba(108, 208, 223, 0.35);
+    padding-top: 12px;
+    text-align: left;
+  }
+  .sidebar-badge {
+    display: inline-block;
+    background: var(--teal);
+    color: #FFFFFF;
+    font-family: 'Poppins', sans-serif;
+    font-size: 7pt;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 3px 8px;
+    border-radius: 3px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .sidebar-note {
+    font-size: 7.6pt;
+    line-height: 1.48;
+    color: #C8DCEE;
+  }
+  .sidebar-note strong {
+    color: #FFFFFF;
+    display: block;
+    margin-bottom: 3px;
+  }
+
+  .cover-main {
+    flex: 1;
+    padding: 18mm 14mm 14mm 13mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .cover-name {
+    font-family: 'Poppins', sans-serif;
+    font-size: 31pt;
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1.05;
+    letter-spacing: -0.4px;
+    text-transform: uppercase;
+  }
+  .cover-bar {
+    width: 36mm;
+    height: 3.5px;
+    background: var(--teal);
+    margin: 11px 0 10px 0;
+    border-radius: 2px;
+  }
+  .cover-roles {
+    font-family: 'Poppins', sans-serif;
+    font-size: 12.6pt;
+    font-weight: 700;
+    color: var(--teal);
+    line-height: 1.32;
+    margin-bottom: 10px;
+  }
+  .cover-summary {
+    font-size: 8.85pt;
+    color: #243447;
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+  .cover-summary strong {
+    color: var(--navy);
+  }
+  .cover-quote {
+    background: var(--teal-soft);
+    border-left: 3.5px solid var(--teal);
+    border-radius: 0 6px 6px 0;
+    padding: 7px 10px;
+    font-size: 8.1pt;
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1.4;
+    margin-bottom: 12px;
+  }
+  .cover-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .cover-stat-box {
+    background: #FFFFFF;
+    border: 1.6px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 11px 12px;
+  }
+  .cover-stat-val {
+    font-family: 'Poppins', sans-serif;
+    font-size: 17.5pt;
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1.12;
+    margin-bottom: 4px;
+  }
+  .cover-stat-val.teal {
+    color: var(--teal);
+  }
+  .cover-stat-lbl {
+    font-size: 7.9pt;
+    color: #33485E;
+    line-height: 1.35;
+  }
+  .cover-contact {
+    border-top: 1.5px solid var(--border-strong);
+    padding-top: 9px;
+    font-size: 8.4pt;
+    line-height: 1.58;
+    color: var(--text);
+  }
+  .cover-contact strong {
+    color: var(--navy);
+    display: inline-block;
+    width: 66px;
+  }
+  .cover-cta {
+    margin-top: 6px;
+    font-size: 7.9pt;
+    font-weight: 700;
+    color: var(--teal);
+  }
+
+  /* ==================== INNER PAGE BANNER ==================== */
+  .top-banner {
+    background: var(--navy);
+    color: #FFFFFF;
+    height: 22mm;
+    padding: 0 13mm;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .top-banner::before {
+    content: "";
+    position: absolute;
+    right: 16mm;
+    top: -6mm;
+    width: 14mm;
+    height: 40mm;
+    background: var(--teal);
+    transform: skewX(-28deg);
+    opacity: 0.85;
+  }
+  .top-banner::after {
+    content: "";
+    position: absolute;
+    right: 4mm;
+    top: -6mm;
+    width: 7mm;
+    height: 40mm;
+    background: #164C55;
+    transform: skewX(-28deg);
+  }
+  .banner-left {
+    position: relative;
+    z-index: 2;
+  }
+  .banner-name {
+    font-family: 'Poppins', sans-serif;
+    font-size: 11.8pt;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    line-height: 1.15;
+  }
+  .banner-sub {
+    font-size: 7.4pt;
+    font-weight: 600;
+    color: #77D5E3;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+  .banner-right {
+    position: relative;
+    z-index: 2;
+    font-size: 7.3pt;
+    font-weight: 700;
+    color: #D8ECF9;
+    background: rgba(13, 33, 59, 0.84);
+    padding: 4px 10px;
+    border-radius: 4px;
+    border: 1px solid rgba(119, 213, 227, 0.4);
+  }
+
+  /* ==================== INNER CONTENT ==================== */
+  .inner-content {
+    flex: 1;
+    padding: 8mm 13mm 6mm 13mm;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .page-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 16.5pt;
+    font-weight: 800;
+    line-height: 1.12;
+    text-transform: uppercase;
+    letter-spacing: -0.2px;
+  }
+  .page-title .t-navy {
+    color: var(--navy);
+  }
+  .page-title .t-teal {
+    color: var(--teal);
+  }
+  .lead-bar {
+    border-left: 3.5px solid var(--navy);
+    padding-left: 10px;
+    font-size: 8.6pt;
+    color: #263A4F;
+    line-height: 1.44;
+  }
+  .callout-dark {
+    background: var(--navy);
+    color: #FFFFFF;
+    border-radius: 8px;
+    padding: 9px 13px;
+    border-left: 5px solid #77D5E3;
+    font-size: 8.3pt;
+    line-height: 1.42;
+  }
+  .callout-dark strong {
+    color: #77D5E3;
+  }
+
+  /* ==================== HERO FLOW (PAGE 2) ==================== */
+  .hero-flow {
+    background: #F6FAFB;
+    border: 1.5px solid var(--border-strong);
+    border-radius: 9px;
+    padding: 10px 11px;
+  }
+  .flow-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 7.5pt;
+    font-weight: 800;
+    color: var(--teal);
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    margin-bottom: 7px;
+  }
+  .pipe-row {
+    display: flex;
+    align-items: stretch;
+    gap: 4px;
+  }
+  .pipe-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--teal);
+    font-weight: 800;
+    font-size: 11pt;
+    flex-shrink: 0;
+    width: 11px;
+  }
+  .pipe-bridge {
+    display: flex;
+    justify-content: flex-end;
+    padding-right: 12mm;
+    color: var(--teal);
+    font-size: 8.5pt;
+    font-weight: 800;
+    line-height: 1.3;
+    margin: 3px 0;
+  }
+  .pipe-step {
+    flex: 1;
+    background: #FFFFFF;
+    border: 1.2px solid #B5D2D9;
+    border-radius: 6px;
+    padding: 7px 7px;
+  }
+  .pipe-step.gate {
+    background: var(--navy);
+    color: #FFFFFF;
+    border-color: var(--navy);
+  }
+  .pipe-step.teal-box {
+    background: var(--teal);
+    color: #FFFFFF;
+    border-color: var(--teal);
+  }
+  .pipe-num {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    line-height: 18px;
+    text-align: center;
+    border-radius: 50%;
+    background: var(--teal);
+    color: #FFFFFF;
+    font-family: 'Poppins', sans-serif;
+    font-size: 7.2pt;
+    font-weight: 800;
+    margin-bottom: 3px;
+  }
+  .pipe-step.gate .pipe-num,
+  .pipe-step.teal-box .pipe-num {
+    background: #FFFFFF;
+    color: var(--navy);
+  }
+  .pipe-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 7.5pt;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.22;
+    margin-bottom: 2px;
+  }
+  .pipe-step.gate .pipe-title,
+  .pipe-step.teal-box .pipe-title {
+    color: #FFFFFF;
+  }
+  .pipe-desc {
+    font-size: 6.95pt;
+    color: var(--muted);
+    line-height: 1.3;
+  }
+  .pipe-step.gate .pipe-desc,
+  .pipe-step.teal-box .pipe-desc {
+    color: #E2F1FA;
+  }
+
+  /* Autonomy Tier Cards */
+  .tier-card {
+    background: #F8FCFD;
+    border: 1.2px solid #B7D4DC;
+    border-left: 4px solid var(--teal);
+    border-radius: 6px;
+    padding: 7px 9px;
+    margin-bottom: 7px;
+  }
+  .tier-card.navy {
+    border-left-color: var(--navy);
+    background: #F4F7FA;
+  }
+  .tier-card:last-child {
+    margin-bottom: 0;
+  }
+  .tier-card strong {
+    display: block;
+    font-family: 'Poppins', sans-serif;
+    font-size: 8pt;
+    color: var(--navy);
+    margin-bottom: 2px;
+  }
+  .tier-card p {
+    font-size: 7.6pt;
+    color: #304459;
+    line-height: 1.36;
+  }
+
+  /* ==================== ARCHITECTURE DIAGRAM (PAGE 3) ==================== */
+  .arch-wrap {
+    background: #F6FAFB;
+    border: 1.5px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 11px 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .layer-row {
+    display: flex;
+    align-items: stretch;
+    gap: 9px;
+  }
+  .layer-tag {
+    width: 25mm;
+    flex-shrink: 0;
+    background: #E0EFF2;
+    border: 1px solid #B2D1D8;
+    border-radius: 6px;
+    padding: 5px 6px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    font-size: 6.9pt;
+    font-weight: 800;
+    color: var(--navy);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    line-height: 1.25;
+  }
+  .layer-tag span {
+    font-size: 6.4pt;
+    font-weight: 600;
+    color: var(--teal);
+    margin-top: 2px;
+    text-transform: none;
+  }
+  .layer-body {
+    flex: 1;
+  }
+  .owner-box {
+    background: var(--navy);
+    color: #FFFFFF;
+    border-radius: 7px;
+    padding: 8px 13px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .owner-box strong {
+    font-family: 'Poppins', sans-serif;
+    font-size: 9.3pt;
+    letter-spacing: 0.3px;
+  }
+  .owner-box .gate-pill {
+    background: var(--teal-bright);
+    color: #FFFFFF;
+    font-size: 7.2pt;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 12px;
+    white-space: nowrap;
+  }
+  .coord-box {
+    background: linear-gradient(90deg, #163357 0%, #1E6B74 100%);
+    color: #FFFFFF;
+    border-radius: 7px;
+    padding: 8px 13px;
+  }
+  .coord-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2px;
+  }
+  .coord-head strong {
+    font-family: 'Poppins', sans-serif;
+    font-size: 9.2pt;
+  }
+  .coord-head span {
+    font-size: 7pt;
+    background: rgba(255,255,255,0.18);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+  .coord-sub {
+    font-size: 7.9pt;
+    color: #E7F5F8;
+    line-height: 1.36;
+  }
+  .conn-arrow {
+    text-align: center;
+    font-size: 8.5pt;
+    font-weight: 800;
+    color: var(--teal);
+    line-height: 1;
+    margin: -4px 0 -4px 27mm;
+  }
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+  }
+  .spec-card {
+    background: #FFFFFF;
+    border: 1.2px solid #B5D2D9;
+    border-top: 3px solid var(--navy);
+    border-radius: 6px;
+    padding: 7px 9px;
+  }
+  .spec-card.highlight {
+    border-top-color: var(--teal);
+    background: #F8FDFD;
+  }
+  .spec-card-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 7.8pt;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 2px;
+  }
+  .spec-card-desc {
+    font-size: 7.2pt;
+    color: var(--muted);
+    line-height: 1.34;
+  }
+  .sub-stores {
+    display: flex;
+    gap: 4px;
+    margin-top: 4px;
+  }
+  .store-chip {
+    flex: 1;
+    background: var(--navy);
+    color: #FFFFFF;
+    font-size: 6.4pt;
+    font-weight: 700;
+    text-align: center;
+    padding: 2px 3px;
+    border-radius: 3px;
+  }
+  .rooms-bar {
+    margin-top: 6px;
+    background: #E6F3F5;
+    border: 1.2px dashed var(--teal);
+    border-radius: 5px;
+    padding: 5px 9px;
+    font-size: 7.4pt;
+    color: var(--navy);
+  }
+  .rooms-bar strong {
+    color: var(--teal);
+  }
+  .worker-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 7px;
+  }
+  .worker-card {
+    background: #FFFFFF;
+    border: 1.2px solid #B5D2D9;
+    border-left: 3px solid var(--teal);
+    border-radius: 5px;
+    padding: 6px 8px;
+  }
+  .worker-card strong {
+    display: block;
+    font-size: 7.4pt;
+    color: var(--navy);
+    line-height: 1.22;
+    margin-bottom: 2px;
+  }
+  .worker-card span {
+    font-size: 6.9pt;
+    color: var(--muted);
+    line-height: 1.28;
+    display: block;
+  }
+  .tool-strip {
+    background: #FFFFFF;
+    border: 1.2px solid #B5D2D9;
+    border-radius: 6px;
+    padding: 7px 10px;
+    font-size: 7.6pt;
+    color: var(--navy);
+    line-height: 1.44;
+  }
+  .tool-strip strong {
+    color: var(--teal);
+  }
+  .state-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 7px;
+  }
+  .state-card {
+    background: var(--navy);
+    color: #FFFFFF;
+    border-radius: 5px;
+    padding: 7px 8px;
+  }
+  .state-card strong {
+    display: block;
+    font-size: 7.4pt;
+    color: #77D5E3;
+    margin-bottom: 2px;
+  }
+  .state-card span {
+    font-size: 6.9pt;
+    color: #DCEBF8;
+    line-height: 1.28;
+    display: block;
+  }
+  .principle-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .principle-pill {
+    background: var(--teal-soft);
+    border: 1px solid #B5D4DC;
+    border-radius: 6px;
+    padding: 7px 10px;
+    font-size: 7.4pt;
+    color: var(--navy);
+    line-height: 1.36;
+  }
+  .principle-pill strong {
+    display: block;
+    font-family: 'Poppins', sans-serif;
+    font-size: 7.8pt;
+    color: var(--teal);
+    margin-bottom: 1px;
+  }
+
+  /* ==================== SECTION HEADS & PANELS ==================== */
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    border-bottom: 2px solid var(--navy);
+    padding-bottom: 3px;
+    margin-bottom: 7px;
+    gap: 10px;
+  }
+  .sec-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 10pt;
+    font-weight: 800;
+    color: var(--navy);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+  .sec-tag {
+    font-size: 7.4pt;
+    font-weight: 700;
+    color: var(--teal);
+    white-space: nowrap;
+  }
+  .four-col {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  .three-col {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .panel {
+    background: #FFFFFF;
+    border: 1.3px solid var(--border-strong);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .panel-head {
+    background: var(--navy);
+    color: #FFFFFF;
+    font-family: 'Poppins', sans-serif;
+    font-size: 8pt;
+    font-weight: 700;
+    padding: 5.5px 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .panel-head.teal {
+    background: var(--teal);
+  }
+  .panel-body {
+    padding: 8px 10px;
+    font-size: 7.95pt;
+    color: #243548;
+  }
+  ul.clean {
+    padding-left: 14px;
+  }
+  ul.clean li {
+    margin-bottom: 4px;
+    line-height: 1.37;
+  }
+  ul.clean li:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Timeline Cards */
+  .tl-card {
+    background: var(--slate-bg);
+    border: 1.3px solid var(--border);
+    border-top: 4px solid var(--teal);
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+  .tl-card.navy-top {
+    border-top-color: var(--navy);
+  }
+  .tl-month {
+    font-family: 'Poppins', sans-serif;
+    font-size: 9.4pt;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+  .tl-month span {
+    font-size: 7.1pt;
+    font-weight: 700;
+    color: var(--teal);
+    margin-left: 5px;
+    text-transform: uppercase;
+  }
+  .tl-card ul.clean {
+    font-size: 7.75pt;
+  }
+
+  /* ==================== PAGE 5: PROMPT & GOVERNANCE ==================== */
+  .practice-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .practice-card {
+    background: #F7FBFC;
+    border: 1.2px solid #BCD7DE;
+    border-left: 4px solid var(--teal);
+    border-radius: 6px;
+    padding: 8px 10px;
+  }
+  .practice-card strong {
+    display: block;
+    font-family: 'Poppins', sans-serif;
+    font-size: 8.4pt;
+    color: var(--navy);
+    margin-bottom: 2px;
+  }
+  .practice-card p {
+    font-size: 7.85pt;
+    color: #2E4257;
+    line-height: 1.38;
+  }
+
+  .gov-box {
+    background: var(--navy);
+    color: #FFFFFF;
+    border-radius: 9px;
+    padding: 11px 13px;
+    border-top: 4px solid var(--teal-bright);
+  }
+  .gov-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 9.6pt;
+    font-weight: 800;
+    color: #77D5E3;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .gov-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px 11px;
+  }
+  .gov-item {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(119, 213, 227, 0.28);
+    border-radius: 6px;
+    padding: 7px 9px;
+    font-size: 7.75pt;
+    color: #E6F1FC;
+    line-height: 1.36;
+  }
+  .gov-item strong {
+    color: #FFFFFF;
+    display: block;
+    font-size: 8pt;
+    margin-bottom: 2px;
+  }
+  .gov-item.full {
+    grid-column: 1 / -1;
+  }
+
+  .loop-bar {
+    background: var(--teal-soft);
+    border: 1.3px solid var(--border-strong);
+    border-radius: 8px;
+    padding: 8px 11px;
+  }
+  .loop-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 7.8pt;
+    font-weight: 800;
+    color: var(--navy);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .loop-steps {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .loop-node {
+    flex: 1;
+    background: #FFFFFF;
+    border: 1px solid #B5D4DC;
+    border-radius: 5px;
+    padding: 5px 7px;
+    font-size: 7.2pt;
+    color: var(--navy);
+    line-height: 1.28;
+  }
+  .loop-node strong {
+    display: block;
+    color: var(--teal);
+    font-size: 7.4pt;
+    margin-bottom: 1px;
+  }
+
+  /* ==================== PAGE 6: ZDR & DATA POLICY ==================== */
+  .space-card {
+    background: #FFFFFF;
+    border: 1.3px solid var(--border-strong);
+    border-top: 4px solid var(--navy);
+    border-radius: 7px;
+    padding: 7px 8px;
+  }
+  .space-card.strict {
+    border-top-color: #B83A3A;
+    background: #FFFDFD;
+  }
+  .space-card.teal {
+    border-top-color: var(--teal);
+  }
+  .space-num {
+    font-family: 'Poppins', sans-serif;
+    font-size: 6.8pt;
+    font-weight: 800;
+    color: var(--teal);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .space-card.strict .space-num {
+    color: #B83A3A;
+  }
+  .space-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 8pt;
+    font-weight: 800;
+    color: var(--navy);
+    margin: 2px 0 3px 0;
+    line-height: 1.2;
+  }
+  .space-desc {
+    font-size: 7.2pt;
+    color: var(--muted);
+    line-height: 1.32;
+  }
+  .cross-rule {
+    margin-top: 6px;
+    background: var(--teal-soft);
+    border: 1px solid #B2D2DA;
+    border-radius: 5px;
+    padding: 5px 10px;
+    font-size: 7.6pt;
+    color: var(--navy);
+  }
+  .optout-box {
+    background: var(--navy);
+    color: #FFFFFF;
+    border-radius: 8px;
+    padding: 10px 12px;
+    border-left: 5px solid #77D5E3;
+  }
+  .optout-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 8.5pt;
+    font-weight: 800;
+    color: #77D5E3;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+  }
+  .optout-box p {
+    font-size: 7.8pt;
+    color: #E5F1FC;
+    line-height: 1.4;
+    margin-bottom: 4px;
+  }
+  .optout-box p:last-child {
+    margin-bottom: 0;
+  }
+  .optout-box strong {
+    color: #FFFFFF;
+  }
+
+  /* ==================== PAGE 7: PROOF & CASE STUDIES ==================== */
+  .role-hero {
+    background: var(--teal-soft);
+    border: 1.5px solid var(--border-strong);
+    border-left: 5px solid var(--navy);
+    border-radius: 8px;
+    padding: 8px 12px;
+  }
+  .role-hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 2px;
+  }
+  .role-hero-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 10pt;
+    font-weight: 800;
+    color: var(--navy);
+  }
+  .role-hero-meta {
+    font-size: 7.7pt;
+    font-weight: 700;
+    color: var(--teal);
+  }
+  .role-hero p {
+    font-size: 8pt;
+    color: #243649;
+    line-height: 1.4;
+  }
+  .mini-flow {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: #F4F9FA;
+    border: 1px solid #BCD7DE;
+    border-radius: 6px;
+    padding: 5px 8px;
+    margin-bottom: 7px;
+  }
+  .mini-flow-step {
+    flex: 1;
+    background: var(--navy);
+    color: #FFFFFF;
+    font-size: 6.7pt;
+    font-weight: 700;
+    text-align: center;
+    padding: 4px 4px;
+    border-radius: 4px;
+    line-height: 1.2;
+  }
+  .mini-flow-step.teal {
+    background: var(--teal);
+  }
+  .mini-flow-arr {
+    color: var(--teal);
+    font-weight: 800;
+    font-size: 9pt;
+    flex-shrink: 0;
+  }
+  .kpi-row-5 {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+  }
+  .kpi-mini {
+    background: #F6FAFB;
+    border: 1.2px solid var(--border-strong);
+    border-radius: 7px;
+    padding: 6px 5px;
+    text-align: center;
+  }
+  .kpi-mini-val {
+    font-family: 'Poppins', sans-serif;
+    font-size: 11.2pt;
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1.15;
+  }
+  .kpi-mini-val.teal {
+    color: var(--teal);
+  }
+  .kpi-mini-lbl {
+    font-size: 6.7pt;
+    color: var(--muted);
+    margin-top: 2px;
+    line-height: 1.24;
+  }
+  .chart-card {
+    background: #FFFFFF;
+    border: 1.3px solid var(--border-strong);
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+  .chart-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 8pt;
+    font-weight: 800;
+    color: var(--navy);
+    text-transform: uppercase;
+  }
+  .chart-sub {
+    font-size: 7pt;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .metric-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 5px;
+  }
+  .mpill {
+    background: var(--navy);
+    color: #FFFFFF;
+    font-size: 7pt;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+  }
+  .mpill.teal {
+    background: var(--teal);
+  }
+
+  /* ==================== PAGE 8: SKILLS & CLOSING ==================== */
+  .skill-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .skill-row {
+    display: flex;
+    align-items: stretch;
+    border: 1.5px solid var(--border-strong);
+    border-radius: 8px;
+    overflow: hidden;
+    background: #FFFFFF;
+  }
+  .skill-badge {
+    width: 14mm;
+    background: var(--teal);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Poppins', sans-serif;
+    font-size: 10.5pt;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .skill-badge.navy {
+    background: var(--navy);
+  }
+  .skill-text {
+    padding: 8px 13px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .skill-text strong {
+    font-family: 'Poppins', sans-serif;
+    font-size: 9.3pt;
+    color: var(--navy);
+    line-height: 1.22;
+  }
+  .skill-text span {
+    font-size: 7.8pt;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .pill-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6.5px;
+  }
+  .tool-pill {
+    background: var(--teal-soft);
+    border: 1px solid #B5D5DC;
+    color: var(--navy);
+    font-size: 7.9pt;
+    font-weight: 700;
+    padding: 3.5px 10px;
+    border-radius: 14px;
+  }
+  .tool-pill.navy {
+    background: var(--navy);
+    color: #FFFFFF;
+    border-color: var(--navy);
+  }
+  .closing-banner {
+    background: var(--navy);
+    color: #FFFFFF;
+    border-radius: 10px;
+    padding: 15px 18px;
+    text-align: center;
+    border-top: 4px solid var(--teal-bright);
+    margin-top: auto;
+  }
+  .closing-links {
+    font-size: 8.2pt;
+    color: #BFD9F0;
+    margin-bottom: 6px;
+  }
+  .closing-name {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14.5pt;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: #FFFFFF;
+  }
+  .closing-role {
+    font-size: 8.6pt;
+    color: #77D5E3;
+    font-weight: 600;
+    margin-top: 2px;
+  }
+  .closing-cta {
+    display: inline-block;
+    margin-top: 9px;
+    background: var(--teal);
+    color: #FFFFFF;
+    font-size: 8.2pt;
+    font-weight: 700;
+    padding: 4.5px 16px;
+    border-radius: 14px;
+  }
+
+  /* ==================== FOOTER ==================== */
+  .footer {
+    background: var(--navy);
+    color: #FFFFFF;
+    padding: 6px 13mm;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 7.5pt;
+    border-top: 3px solid var(--teal);
+    flex-shrink: 0;
+  }
+  .footer-cta {
+    color: #77D5E3;
+    font-weight: 700;
+  }
+  .footer-page {
+    color: #C2D9EC;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== HALAMAN 1: COVER ==================== -->
+<div class="page cover-page">
+  <div class="cover-sidebar">
+    <div class="cover-photo-ring">
+      <img class="cover-photo" src="data:image/jpeg;base64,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" alt="Rifqy Hazim" />
+    </div>
+    <div class="sidebar-meta">
+      <div class="sidebar-badge">Update Des 2026</div>
+      <div class="sidebar-note">
+        <strong>Fokus Utama Edisi Ini</strong>
+        Operasional harian Google Workspace &amp; platform iklan yang dijalankan end-to-end oleh sistem multi-agen AI (Okt-Des 2026), configurable autonomy, kebijakan data ZDR, dan bukti dampak bisnis terbaru.
+      </div>
+    </div>
+  </div>
+
+  <div class="cover-main">
+    <div>
+      <div class="cover-name">RIFQY HAZIM<br/>HAIDAR<br/>RAMADHAN</div>
+      <div class="cover-bar"></div>
+      <div class="cover-roles">
+        AI Agent Orchestrator<br/>
+        Prompt &amp; Context Engineer<br/>
+        Ads Operation · Google Workspace Automation
+      </div>
+      <p class="cover-summary">
+        Merancang dan mengarahkan <strong>sistem multi-agen AI produksi</strong> (dibangun Okt-Des 2026 bersama <strong>Cursor</strong>) yang menjalankan operasional harian di <strong>Google Workspace</strong> dan platform iklan: menarik data live lewat konektor API, merekonsiliasi angka, terus memperbarui sheet &amp; dokumen kerja, serta mengeksekusi rutinitas repetitif maupun aksi kampanye. Saat ini berperan sebagai <strong>Ads Operation di The Circle Digital (TCD)</strong> secara full-time hybrid (Nov 2026 - sekarang).
+      </p>
+      <div class="cover-quote">
+        "Seluruh aksi ini bisa dieksekusi dan dijalankan penuh oleh AI agent; approval adalah kebijakan tata kelola yang saya atur per jenis aksi, bukan batasan kemampuan."
+      </div>
+
+      <div class="cover-stats">
+        <div class="cover-stat-box">
+          <div class="cover-stat-val">~45 / ~40</div>
+          <div class="cover-stat-lbl">Konektor API (Ads &amp; Workspace) serta ~40 rutinitas terjadwal (~28 aktif)</div>
+        </div>
+        <div class="cover-stat-box">
+          <div class="cover-stat-val teal">15,0&times; &rarr; 22,2&times;</div>
+          <div class="cover-stat-lbl">Blended ROAS Shopee Ads brand kecantikan global (+50,6% GMV, spend +1,9%)</div>
+        </div>
+        <div class="cover-stat-box">
+          <div class="cover-stat-val">3,2&times; · 5,82</div>
+          <div class="cover-stat-lbl">Omzet riil/bln (+219,5%) &amp; ROAS riil bisnis B2B Mei-Okt 2026 (~24% margin)</div>
+        </div>
+        <div class="cover-stat-box">
+          <div class="cover-stat-val teal">10.240+ / 7.900+</div>
+          <div class="cover-stat-lbl">Pesanan 29 hari (rekor 2026, brand global) &amp; invoice B2B terverifikasi</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cover-contact">
+      <div><strong>Email</strong> rifqyhazim22@gmail.com</div>
+      <div><strong>LinkedIn</strong> linkedin.com/in/rifqyhazim</div>
+      <div><strong>GitHub</strong> github.com/rifqyhazim22</div>
+      <div><strong>Website</strong> rifqyhazim.vercel.app</div>
+      <div class="cover-cta">Demo langsung sistem agen tersedia sesuai permintaan.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== HALAMAN 2: HERO - OPERASIONAL HARIAN GOOGLE WORKSPACE ==================== -->
+<div class="page">
+  <div class="top-banner">
+    <div class="banner-left">
+      <div class="banner-name">RIFQY HAZIM HAIDAR RAMADHAN</div>
+      <div class="banner-sub">AI Agent Orchestrator · Prompt &amp; Context Engineer · Ads Operation</div>
+    </div>
+    <div class="banner-right">HERO WORKFLOW · GOOGLE WORKSPACE</div>
+  </div>
+
+  <div class="inner-content">
+    <div class="page-title">
+      <span class="t-navy" style="font-size:15.2pt">OPERASIONAL GOOGLE WORKSPACE </span><span class="t-teal" style="font-size:15.2pt">DENGAN AI AGENT</span>
+    </div>
+
+    <div class="callout-dark">
+      <strong>Eksekusi End-to-End dengan Otonomi Terkonfigurasi:</strong> Seluruh aksi operasional (mulai dari tarik data, perbarui sheet &amp; dokumen, hingga setup dan perubahan iklan live di platform) <strong>bisa dieksekusi dan dijalankan penuh oleh AI agent</strong>. Approval adalah kebijakan tata kelola yang saya atur per jenis aksi, bukan batasan kemampuan sistem.
+    </div>
+
+    <!-- Hero Flow Diagram -->
+    <div class="hero-flow">
+      <div class="flow-title">Alur Utama: Platform Konektor &rarr; Google Workspace &rarr; Eksekusi Penuh (Otomatis / Setelah Approval)</div>
+      <div class="pipe-row">
+        <div class="pipe-step">
+          <div class="pipe-num">1</div>
+          <div class="pipe-title">Tarik Data Konektor</div>
+          <div class="pipe-desc">Agen tarik data live via API: Meta Ads, Google Ads, TikTok for Business, Google Analytics, Gmail, Drive, Sheets, Docs &amp; Calendar.</div>
+        </div>
+        <div class="pipe-arrow">&rarr;</div>
+        <div class="pipe-step">
+          <div class="pipe-num">2</div>
+          <div class="pipe-title">Rekonsiliasi &amp; Analisis</div>
+          <div class="pipe-desc">Cross-check angka lintas platform vs sheet kerja, deteksi anomali delivery/pacing, brief baru, dan peluang optimasi.</div>
+        </div>
+        <div class="pipe-arrow">&rarr;</div>
+        <div class="pipe-step gate">
+          <div class="pipe-num">3</div>
+          <div class="pipe-title">Keputusan &amp; Kebijakan</div>
+          <div class="pipe-desc">Menentukan aksi &amp; tingkat otonomi: jalan otomatis (rutin/risiko rendah) atau lewat kartu persetujuan (aksi berdampak besar).</div>
+        </div>
+        <div class="pipe-arrow">&rarr;</div>
+        <div class="pipe-step teal-box">
+          <div class="pipe-num">4</div>
+          <div class="pipe-title">Agen Eksekusi Penuh</div>
+          <div class="pipe-desc">Langsung memperbarui tracker/dokumen di Workspace atau menjalankan setup &amp; perubahan kampanye di platform iklan.</div>
+        </div>
+        <div class="pipe-arrow">&rarr;</div>
+        <div class="pipe-step">
+          <div class="pipe-num">5</div>
+          <div class="pipe-title">Read-Back &amp; Log</div>
+          <div class="pipe-desc">Baca-ulang kondisi live untuk memverifikasi akurasi, lalu mencatat jejak perubahan tersaring di Google Sheets.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Two Columns: Workspace Continuous Updates + Configurable Autonomy -->
+    <div class="two-col">
+      <div class="panel">
+        <div class="panel-head">Yang Terus Diperbarui di Google Workspace</div>
+        <div class="panel-body">
+          <ul class="clean">
+            <li><strong>Tools monitoring &amp; campaign tracker:</strong> pengisian otomatis angka performa harian dan status pacing lintas channel langsung ke Google Sheets.</li>
+            <li><strong>Laporan harian &amp; dokumen operasional mingguan:</strong> penyusunan ringkasan performa dan materi persiapan rapat mingguan di Google Docs/Sheets.</li>
+            <li><strong>Brief &amp; material watcher lintas shared sheet:</strong> memantau banyak sheet internal dan sheet klien secara berkala agar pembaruan brief dan aset kreatif tidak terlewat.</li>
+            <li><strong>Tracker top-up &amp; koordinasi finance:</strong> memperbarui status saldo akun iklan dan menyiapkan komentar tindak lanjut yang terstruktur di sheet untuk tim finance.</li>
+            <li><strong>Log aktivitas &amp; evaluasi rutin:</strong> rekam jejak terstruktur atas perubahan harian, kesehatan konektor, dan daftar isu terbuka.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head teal">Configurable Autonomy (Otonomi per Jenis Aksi)</div>
+        <div class="panel-body">
+          <div class="tier-card">
+            <strong>Tingkat 1: Eksekusi Otomatis (Tanpa Approval)</strong>
+            <p>Untuk aksi berisiko rendah, dapat dibalik, dan berulang: tarik data konektor, rekonsiliasi angka, pengisian laporan harian &amp; tracker di Workspace, watcher brief, log aktivitas, dan cek kesehatan sistem terjadwal.</p>
+          </div>
+          <div class="tier-card navy">
+            <strong>Tingkat 2: Eksekusi Setelah Approval (Sesuai Kebijakan)</strong>
+            <p>Untuk aksi berdampak besar: setup kampanye baru, perubahan bid/ROAS live di platform iklan, perubahan data bulan tertutup, dan pengiriman pesan ke pihak eksternal (disiapkan sebagai draf agar pemilik menekan kirim).</p>
+          </div>
+          <div class="tier-card">
+            <strong>Verifikasi Wajib di Semua Tingkat</strong>
+            <p>Setiap aksi tulis diikuti <em>read-back verification</em> (baca ulang hasil live) dan sanity check logika angka/pajak agar sheet selalu konsisten dan bebas kesalahan salin-tempel manual.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Strip: Why This Matters -->
+    <div class="principle-strip">
+      <div class="principle-pill">
+        <strong>Otomasi Kerja Repetitif</strong>
+        Rutinitas terjadwal mengambil alih pengumpulan data, pembaruan tracker, dan pengecekan lintas banyak sheet setiap hari.
+      </div>
+      <div class="principle-pill">
+        <strong>Konsistensi Lintas Dokumen</strong>
+        Data ditarik langsung dari sumber resmi dan direkonsiliasi sebelum ditulis ke Workspace sehingga mengurangi selisih manual.
+      </div>
+      <div class="principle-pill">
+        <strong>Kendali Penuh Pemilik</strong>
+        Kebijakan otonomi dapat disesuaikan kapan saja: cepat untuk tugas rutin, ketat untuk keputusan berisiko tinggi.
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-cta">Demo langsung sistem agen tersedia sesuai permintaan.</div>
+    <div class="footer-page">Rifqy Hazim · Portofolio 2026 (Update Des 2026) · Halaman 2 dari 8</div>
+  </div>
+</div>
+
+<!-- ==================== HALAMAN 3: ARSITEKTUR SISTEM MULTI-AGEN AI ==================== -->
+<div class="page">
+  <div class="top-banner">
+    <div class="banner-left">
+      <div class="banner-name">RIFQY HAZIM HAIDAR RAMADHAN</div>
+      <div class="banner-sub">AI Agent Orchestrator · Prompt &amp; Context Engineer · Ads Operation</div>
+    </div>
+    <div class="banner-right">ARSITEKTUR SISTEM · OKT-DES 2026</div>
+  </div>
+
+  <div class="inner-content">
+    <div class="page-title">
+      <span class="t-navy">ARSITEKTUR </span><span class="t-teal">SISTEM MULTI-AGEN AI</span>
+    </div>
+    <div class="lead-bar">
+      Ekosistem multi-agen AI produksi bersama <strong>Cursor</strong>. Struktur enam lapis ini memisahkan kebijakan kontrol manusia, koordinasi, spesialis per domain, pekerja latar belakang, ~45 konektor API, dan lapisan state permanen.
+    </div>
+
+    <div class="arch-wrap">
+      <!-- Layer 1: Human Owner -->
+      <div class="layer-row">
+        <div class="layer-tag">Lapisan 1<span>Kontrol Manusia</span></div>
+        <div class="layer-body">
+          <div class="owner-box">
+            <strong>PEMILIK SISTEM (MANUSIA · RIFQY HAZIM)</strong>
+            <span class="gate-pill">Kebijakan Otonomi &amp; Gerbang Persetujuan</span>
+          </div>
+        </div>
+      </div>
+      <div class="conn-arrow">&#9660;</div>
+
+      <!-- Layer 2: Coordinator -->
+      <div class="layer-row">
+        <div class="layer-tag">Lapisan 2<span>Orkestrasi</span></div>
+        <div class="layer-body">
+          <div class="coord-box">
+            <div class="coord-head">
+              <strong>AGEN KOORDINATOR</strong>
+              <span>Routing · Audit · Penegakan Aturan</span>
+            </div>
+            <div class="coord-sub">
+              Merutekan tugas ke spesialis yang tepat, memantau seluruh agen lain, mengaudit log aktivitas harian, dan menegakkan standar pelaporan serta kebijakan otonomi.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="conn-arrow">&#9660;</div>
+
+      <!-- Layer 3: Specialists + Group Rooms -->
+      <div class="layer-row">
+        <div class="layer-tag">Lapisan 3<span>Agen Spesialis &amp; Ruang Grup</span></div>
+        <div class="layer-body">
+          <div class="spec-grid">
+            <div class="spec-card">
+              <div class="spec-card-title">Agen Komunikasi</div>
+              <div class="spec-card-desc">Triase inbox, penyusunan draf pesan untuk ditinjau pemilik, dan pelacakan tindak lanjut.</div>
+            </div>
+            <div class="spec-card">
+              <div class="spec-card-title">Dokumen Karier &amp; Branding</div>
+              <div class="spec-card-desc">Penyusunan CV, portofolio, materi profil, dan pengarsipan dokumen karier terstruktur.</div>
+            </div>
+            <div class="spec-card">
+              <div class="spec-card-title">Agen Programmer</div>
+              <div class="spec-card-desc">Pengembangan situs web, skrip otomasi, pemeliharaan kode, dan QA teknis.</div>
+            </div>
+            <div class="spec-card highlight">
+              <div class="spec-card-title">Pemimpin Operasi Marketplace</div>
+              <div class="spec-card-desc">Agregasi laporan harian, audit data &amp; koordinasi 3 agen toko (1 agen per toko):</div>
+              <div class="sub-stores">
+                <span class="store-chip">Toko 1</span>
+                <span class="store-chip">Toko 2</span>
+                <span class="store-chip">Toko 3</span>
+              </div>
+            </div>
+            <div class="spec-card">
+              <div class="spec-card-title">Agen Keuangan Pribadi</div>
+              <div class="spec-card-desc">Pencatatan arus kas, pengecekan saldo berkala, dan ringkasan evaluasi bulanan.</div>
+            </div>
+            <div class="spec-card">
+              <div class="spec-card-title">Riset Peluang Freelance</div>
+              <div class="spec-card-desc">Penemuan prospek, penyaringan kecocokan peran, dan penyusunan ringkasan peluang.</div>
+            </div>
+          </div>
+          <div class="rooms-bar">
+            <strong>Ruang Grup Kolaborasi (Group Rooms):</strong> ruang kerja khusus per domain tempat pemilik dan beberapa agen relevan berkolaborasi langsung dengan konteks terisolasi.
+          </div>
+        </div>
+      </div>
+      <div class="conn-arrow">&#9660;</div>
+
+      <!-- Layer 4: Worker Layer -->
+      <div class="layer-row">
+        <div class="layer-tag">Lapisan 4<span>Lapisan Pekerja</span></div>
+        <div class="layer-body">
+          <div class="worker-grid">
+            <div class="worker-card">
+              <strong>Subagen Eksekutor</strong>
+              <span>Tugas latar belakang terisolasi berbasis brief mandiri</span>
+            </div>
+            <div class="worker-card">
+              <strong>Browser / Desktop</strong>
+              <span>Subagen computer-use untuk antarmuka web &amp; GUI</span>
+            </div>
+            <div class="worker-card">
+              <strong>Knowledge-Work</strong>
+              <span>Penyusunan dokumen, deck, analisis &amp; laporan PDF</span>
+            </div>
+            <div class="worker-card">
+              <strong>Cloud Coding Agents</strong>
+              <span>Cursor cloud agents untuk pekerjaan repositori kode</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="conn-arrow">&#9660;</div>
+
+      <!-- Layer 5: Tool Layer -->
+      <div class="layer-row">
+        <div class="layer-tag">Lapisan 5<span>~45 Konektor</span></div>
+        <div class="layer-body">
+          <div class="tool-strip">
+            <strong>Konektor &amp; API Produksi:</strong> Meta Ads · Google Ads · TikTok for Business · Google Analytics · Google Sheets, Docs, Drive &amp; Slides · Gmail · Google Calendar · Canva · Notion · Marketplace (Shopee &amp; Tokopedia/TikTok) · X · GitHub &amp; layanan terkait.
+          </div>
+        </div>
+      </div>
+      <div class="conn-arrow">&#9660;</div>
+
+      <!-- Layer 6: State Layer -->
+      <div class="layer-row">
+        <div class="layer-tag">Lapisan 6<span>State &amp; Memori</span></div>
+        <div class="layer-body">
+          <div class="state-grid">
+            <div class="state-card">
+              <strong>Memori Jangka Panjang</strong>
+              <span>Konteks orang, organisasi, aturan perilaku tetap &amp; workstream</span>
+            </div>
+            <div class="state-card">
+              <strong>Skill Reusable</strong>
+              <span>Prosedur modular lintas tugas agar kualitas selalu konsisten</span>
+            </div>
+            <div class="state-card">
+              <strong>Task Tracker</strong>
+              <span>Pelacakan status tugas, prioritas, antrean &amp; dependensi</span>
+            </div>
+            <div class="state-card">
+              <strong>Log Aktivitas Sheets</strong>
+              <span>Rekam jejak terstruktur di Google Sheets untuk audit harian</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="principle-strip">
+      <div class="principle-pill">
+        <strong>Pemisahan Kewenangan</strong>
+        Koordinator merutekan &amp; mengaudit; spesialis fokus per domain; pemilik menetapkan tingkat otonomi.
+      </div>
+      <div class="principle-pill">
+        <strong>Konteks Terisolasi</strong>
+        Tiap subagen bekerja dari brief mandiri agar bebas drift dan tidak mencampur data antar domain.
+      </div>
+      <div class="principle-pill">
+        <strong>Eksekusi Terukur</strong>
+        Satu operator mengarahkan ~45 konektor dan ~40 rutinitas dengan audit penuh di setiap lapisan.
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-cta">Demo langsung sistem agen tersedia sesuai permintaan.</div>
+    <div class="footer-page">Rifqy Hazim · Portofolio 2026 (Update Des 2026) · Halaman 3 dari 8</div>
+  </div>
+</div>
+
+<!-- ==================== HALAMAN 4: ALUR KERJA, RUTINITAS & LINI MASA ==================== -->
+<div class="page">
+  <div class="top-banner">
+    <div class="banner-left">
+      <div class="banner-name">RIFQY HAZIM HAIDAR RAMADHAN</div>
+      <div class="banner-sub">AI Agent Orchestrator · Prompt &amp; Context Engineer · Ads Operation</div>
+    </div>
+    <div class="banner-right">OPERASIONAL &amp; EVOLUSI SISTEM</div>
+  </div>
+
+  <div class="inner-content">
+    <div class="page-title">
+      <span class="t-navy">DIAGRAM ALUR KERJA, RUTINITAS </span><span class="t-teal">&amp; LINI MASA</span>
+    </div>
+
+    <!-- Section 1: 10-Step Workflow Diagram -->
+    <div>
+      <div class="sec-head">
+        <div class="sec-title">1. Diagram Alur Kerja Eksekusi (Pipeline 10 Langkah)</div>
+        <div class="sec-tag">Dari Pemicu hingga Laporan Problem-First</div>
+      </div>
+      <div class="hero-flow">
+        <div class="pipe-row">
+          <div class="pipe-step">
+            <div class="pipe-num">1</div>
+            <div class="pipe-title">Pemicu Kerja</div>
+            <div class="pipe-desc">Permintaan pemilik atau jadwal rutinitas otomatis.</div>
+          </div>
+          <div class="pipe-arrow">&rarr;</div>
+          <div class="pipe-step">
+            <div class="pipe-num">2</div>
+            <div class="pipe-title">Tugas Dibuat</div>
+            <div class="pipe-desc">Dicatat di task tracker lengkap dengan ruang lingkup.</div>
+          </div>
+          <div class="pipe-arrow">&rarr;</div>
+          <div class="pipe-step">
+            <div class="pipe-num">3</div>
+            <div class="pipe-title">Brief Mandiri</div>
+            <div class="pipe-desc">Diserahkan ke subagen dengan konteks &amp; aturan utuh.</div>
+          </div>
+          <div class="pipe-arrow">&rarr;</div>
+          <div class="pipe-step">
+            <div class="pipe-num">4</div>
+            <div class="pipe-title">Baca Konektor</div>
+            <div class="pipe-desc">Tarik data live dari platform Ads, Analytics &amp; Workspace.</div>
+          </div>
+          <div class="pipe-arrow">&rarr;</div>
+          <div class="pipe-step">
+            <div class="pipe-num">5</div>
+            <div class="pipe-title">Proposal / Aksi</div>
+            <div class="pipe-desc">Susun rekomendasi &amp; cek kebijakan otonomi aksi.</div>
+          </div>
+        </div>
+        <div class="pipe-bridge">&#9660; lanjut ke Gerbang Kebijakan Otonomi &amp; Eksekusi Penuh (Langkah 6)</div>
+        <div class="pipe-row">
+          <div class="pipe-step gate">
+            <div class="pipe-num">6</div>
+            <div class="pipe-title">Approval / Auto</div>
+            <div class="pipe-desc">Aksi rutin jalan otomatis; aksi berdampak besar lewat kartu approval.</div>
+          </div>
+          <div class="pipe-arrow">&rarr;</div>
+          <div class="pipe-step teal-box">
+            <div class="pipe-num">7</div>
+            <div class="pipe-title">Eksekusi Penuh</div>
+            <div class="pipe-desc">Agen mengeksekusi update Workspace atau setup platform iklan.</div>
+          </div>
+          <div class="pipe-arrow">&rarr;</div>
+          <div class="pipe-step">
+            <div class="pipe-num">8</div>
+            <div class="pipe-title">Verifikasi Baca-Ulang</div>
+            <div class="pipe-desc">Baca kembali kondisi live untuk memastikan akurasi.</div>
+          </div>
+          <div class="pipe-arrow">&rarr;</div>
+          <div class="pipe-step">
+            <div class="pipe-num">9</div>
+            <div class="pipe-title">Catat di Sheets</div>
+            <div class="pipe-desc">Simpan jejak perubahan tersaring ke log Google Sheets.</div>
+          </div>
+          <div class="pipe-arrow">&rarr;</div>
+          <div class="pipe-step">
+            <div class="pipe-num">10</div>
+            <div class="pipe-title">Laporan ke Pemilik</div>
+            <div class="pipe-desc">Ringkasan format problem-first siap ambil keputusan.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 2: Scheduled Routines -->
+    <div>
+      <div class="sec-head">
+        <div class="sec-title">2. Rutinitas Terjadwal (~40 Rutinitas, ~28 Aktif)</div>
+        <div class="sec-tag">Otomasi Harian, Mingguan &amp; Bulanan</div>
+      </div>
+      <div class="three-col">
+        <div class="panel">
+          <div class="panel-head">Operasi Iklan &amp; Pacing</div>
+          <div class="panel-body">
+            <ul class="clean">
+              <li><strong>Monitor delivery &amp; pacing iklan</strong> dijalankan 2x sehari untuk deteksi dini anomali.</li>
+              <li><strong>Pengisian angka performa harian</strong> otomatis ke sheet laporan &amp; tracker Workspace.</li>
+              <li><strong>Peringatan saldo akun, top-up &amp; penolakan iklan</strong> proaktif agar kampanye tidak berhenti mendadak.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head teal">Pengawasan Brief &amp; Rapat</div>
+          <div class="panel-body">
+            <ul class="clean">
+              <li><strong>Watcher brief &amp; aset kreatif</strong> lintas sheet internal dan sheet klien untuk menangkap pembaruan terbaru.</li>
+              <li><strong>Dokumen persiapan rapat mingguan</strong> disusun otomatis dari metrik dan daftar isu terbuka.</li>
+              <li><strong>Pengecekan angka kampanye &amp; audit bulanan</strong> untuk konsistensi angka tutup buku.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">Audit &amp; Kesehatan Sistem</div>
+          <div class="panel-body">
+            <ul class="clean">
+              <li><strong>Log aktivitas harian</strong> mencatat seluruh output dan perubahan agen secara terstruktur.</li>
+              <li><strong>Cek kesehatan konektor &amp; sistem</strong> harian ditambah <strong>audit status rutinitas</strong> tiap malam.</li>
+              <li><strong>Evaluasi kesalahan mingguan</strong> membedah akar masalah dan menghasilkan aturan pencegahan.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 3: Oct-Dec 2026 Timeline -->
+    <div>
+      <div class="sec-head">
+        <div class="sec-title">3. Lini Masa Pembangunan Sistem (Okt - Des 2026)</div>
+        <div class="sec-tag">Evolusi 3 Bulan ke Skala Produksi</div>
+      </div>
+      <div class="three-col">
+        <div class="tl-card navy-top">
+          <div class="tl-month">Okt 2026 <span>Fondasi</span></div>
+          <ul class="clean">
+            <li>Mengadopsi platform agen sebagai alat kerja utama harian.</li>
+            <li>Membangun <strong>agen koordinator</strong>, pustakawan Google Drive, dan agen dokumen karier.</li>
+            <li>Menetapkan memori dasar dan struktur folder kerja rapi.</li>
+          </ul>
+        </div>
+        <div class="tl-card">
+          <div class="tl-month">Nov 2026 <span>Ekspansi Domain</span></div>
+          <ul class="clean">
+            <li>Membentuk <strong>tim operasi marketplace</strong> (pemimpin + 3 agen toko) dengan pelaporan harian otomatis.</li>
+            <li>Menambahkan agen komunikasi, agen keuangan, serta Komitmen Kerahasiaan &amp; Retensi Data.</li>
+            <li>Meluncurkan situs portofolio dengan vibe coding (<strong>live 14 Nov 2026</strong>).</li>
+          </ul>
+        </div>
+        <div class="tl-card navy-top">
+          <div class="tl-month">Des 2026 <span>Skala Agensi</span></div>
+          <ul class="clean">
+            <li>Integrasi konektor platform iklan + otomasi harian Google Workspace lintas shared sheet.</li>
+            <li>Kebijakan otonomi terkonfigurasi, evaluasi kesalahan mingguan &amp; standar laporan <strong>problem-first</strong>.</li>
+            <li>Operasi Shopee Ads berbasis agen + pipeline data Antigravity.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Quality Strip -->
+    <div class="principle-strip">
+      <div class="principle-pill">
+        <strong>Standar Laporan Problem-First</strong>
+        Anomali pacing &amp; iklan under-delivering muncul di baris pertama, bukan terkubur di tabel mentah.
+      </div>
+      <div class="principle-pill">
+        <strong>Diagnostik Penyebab Jelas</strong>
+        Setiap temuan selalu membedakan secara tegas apakah penyebabnya setup internal atau sisi platform.
+      </div>
+      <div class="principle-pill">
+        <strong>Audit Rutinitas Tiap Malam</strong>
+        Koordinator memeriksa status seluruh rutinitas aktif tiap malam agar tidak ada kegagalan diam-diam.
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-cta">Demo langsung sistem agen tersedia sesuai permintaan.</div>
+    <div class="footer-page">Rifqy Hazim · Portofolio 2026 (Update Des 2026) · Halaman 4 dari 8</div>
+  </div>
+</div>
+
+<!-- ==================== HALAMAN 5: PROMPT ENGINEERING & GOVERNANCE ==================== -->
+<div class="page">
+  <div class="top-banner">
+    <div class="banner-left">
+      <div class="banner-name">RIFQY HAZIM HAIDAR RAMADHAN</div>
+      <div class="banner-sub">AI Agent Orchestrator · Prompt &amp; Context Engineer · Ads Operation</div>
+    </div>
+    <div class="banner-right">DISIPLIN PROMPT &amp; KEAMANAN</div>
+  </div>
+
+  <div class="inner-content">
+    <div class="page-title">
+      <span class="t-navy">PROMPT &amp; CONTEXT ENGINEERING </span><span class="t-teal">&amp; TATA KELOLA</span>
+    </div>
+
+    <!-- Part A: Prompt & Context Engineering -->
+    <div>
+      <div class="sec-head">
+        <div class="sec-title">1. Praktik Prompt &amp; Context Engineering</div>
+        <div class="sec-tag">Perilaku Agen yang Konsisten &amp; Dapat Diaudit</div>
+      </div>
+      <div class="practice-grid">
+        <div class="practice-card">
+          <strong>Instruksi Tetap &amp; Skill Reusable</strong>
+          <p>Menyusun prompt sistem modular dan skill domain yang dapat dipakai ulang sehingga setiap agen mengikuti standar kerja yang seragam tanpa perlu prompt ulang dari nol.</p>
+        </div>
+        <div class="practice-card">
+          <strong>Brief Mandiri untuk Subagen</strong>
+          <p>Setiap delegasi ke subagen memuat tujuan, konteks input, skema output, batasan ruang lingkup, dan daftar pengecualian secara lengkap agar eksekusi bebas drift.</p>
+        </div>
+        <div class="practice-card">
+          <strong>Template Laporan Problem-First</strong>
+          <p>Menempatkan iklan yang under-delivering di bagian paling atas laporan dan menyatakan dengan tegas apakah penyebabnya berasal dari setup internal atau dari sisi platform.</p>
+        </div>
+        <div class="practice-card">
+          <strong>Koreksi Manusia Menjadi Aturan Permanen</strong>
+          <p>Setiap umpan balik dan koreksi dari pemilik langsung dikonversi menjadi aturan tahan lama di memori dan instruksi agar kesalahan serupa tidak pernah terulang.</p>
+        </div>
+        <div class="practice-card">
+          <strong>Aturan Sumber Kebenaran (Source of Truth)</strong>
+          <p>Menetapkan konfirmasi terbaru sebagai acuan brief resmi agar agen selalu berpegang pada keputusan paling mutakhir, bukan dokumen lama yang sudah berubah.</p>
+        </div>
+        <div class="practice-card">
+          <strong>Sanity Check Pajak &amp; Angka Kampanye</strong>
+          <p>Mewajibkan validasi logika angka, komponen pajak, dan batas kampanye sebelum satu angka pun ditulis ke sheet laporan atau diterapkan ke platform iklan.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Part B: Governance & Safety -->
+    <div class="gov-box">
+      <div class="gov-title">2. Tata Kelola, Keamanan &amp; Keandalan Produksi (Governance &amp; Safety)</div>
+      <div class="gov-grid">
+        <div class="gov-item">
+          <strong>Kebijakan Otonomi &amp; Persetujuan</strong>
+          Agen mampu mengeksekusi aksi secara penuh; perubahan iklan live mengikuti kebijakan persetujuan eksplisit pemilik, sedangkan update Workspace rutin berjalan otomatis.
+        </div>
+        <div class="gov-item">
+          <strong>Verifikasi Baca-Ulang (Read-Back)</strong>
+          Setiap aksi tulis pada sheet, dokumen, atau platform iklan wajib diikuti pembacaan ulang untuk memverifikasi kondisi live sudah sesuai rencana.
+        </div>
+        <div class="gov-item">
+          <strong>Kepatuhan Rate-Limit Platform</strong>
+          Panggilan API dijalankan sekuensial secara terukur dengan jeda aman, dan proses langsung berhenti apabila muncul error batas kuota platform.
+        </div>
+        <div class="gov-item">
+          <strong>Lingkup Tulis Terkendali per Kebijakan</strong>
+          Setiap konektor dan agen diberi hak akses sesuai peran dan kebijakan otonomi, sehingga risiko perubahan tidak sengaja selalu terjaga.
+        </div>
+        <div class="gov-item">
+          <strong>Aturan Privasi &amp; Kerahasiaan Ketat</strong>
+          Nol data klien, nama brand klien, atau angka sensitif pada output publik; token, kredensial, dan rahasia sistem tidak pernah dicetak atau diekspos.
+        </div>
+        <div class="gov-item">
+          <strong>Log Kesalahan Mingguan</strong>
+          Setiap penyimpangan dicatat terstruktur mencakup akar masalah (root cause), perbaikan langsung, dan aturan pencegahan agar sistem terus membaik.
+        </div>
+        <div class="gov-item full">
+          <strong>Kontrol Penuh Komunikasi Eksternal:</strong> Agen membantu triase dan menyiapkan draf pesan/komentar, tetapi tidak pernah mengirim email atau pesan ke pihak luar tanpa pemilik sendiri yang menekan tombol kirim.
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Feedback Loop Bar -->
+    <div class="loop-bar">
+      <div class="loop-title">Siklus Perbaikan Berkelanjutan: Dari Koreksi Manusia Menjadi Guardrail Permanen</div>
+      <div class="loop-steps">
+        <div class="loop-node">
+          <strong>1. Temuan / Koreksi</strong>
+          Anomali dari audit malam atau koreksi langsung pemilik.
+        </div>
+        <div class="pipe-arrow">&rarr;</div>
+        <div class="loop-node">
+          <strong>2. Evaluasi Mingguan</strong>
+          Identifikasi akar masalah (prompt, konteks, atau alur).
+        </div>
+        <div class="pipe-arrow">&rarr;</div>
+        <div class="loop-node">
+          <strong>3. Update Aturan &amp; Skill</strong>
+          Revisi instruksi tetap, template brief, atau checklist.
+        </div>
+        <div class="pipe-arrow">&rarr;</div>
+        <div class="loop-node">
+          <strong>4. Pencegahan Permanen</strong>
+          Diterapkan ke seluruh agen agar error tidak berulang.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-cta">Demo langsung sistem agen tersedia sesuai permintaan.</div>
+    <div class="footer-page">Rifqy Hazim · Portofolio 2026 (Update Des 2026) · Halaman 5 dari 8</div>
+  </div>
+</div>
+
+<!-- ==================== HALAMAN 6: KEBIJAKAN DATA, ZDR & KOMITMEN KERAHASIAAN ==================== -->
+<div class="page">
+  <div class="top-banner">
+    <div class="banner-left">
+      <div class="banner-name">RIFQY HAZIM HAIDAR RAMADHAN</div>
+      <div class="banner-sub">AI Agent Orchestrator · Prompt &amp; Context Engineer · Ads Operation</div>
+    </div>
+    <div class="banner-right">KEBIJAKAN DATA &amp; ZDR</div>
+  </div>
+
+  <div class="inner-content">
+    <div class="page-title">
+      <span class="t-navy">KEBIJAKAN DATA, ZDR &amp; </span><span class="t-teal">KOMITMEN KERAHASIAAN</span>
+    </div>
+    <div class="lead-bar">
+      Tanggung jawab perlindungan data selama bekerja bersama perusahaan dan klien. <strong>Komitmen Kerahasiaan &amp; Retensi Data v1.2</strong> yang saya tulis sendiri dan terapkan secara mengikat ke seluruh agen dalam ekosistem produksi.
+    </div>
+
+    <!-- 1. Four Separated Data Spaces -->
+    <div>
+      <div class="sec-head">
+        <div class="sec-title">1. Pemisahan 4 Ruang Data (Komitmen v1.2)</div>
+        <div class="sec-tag">Isolasi Ketat Antar Domain Kerja</div>
+      </div>
+      <div class="four-col">
+        <div class="space-card strict">
+          <div class="space-num">Ruang 1 · Paling Ketat</div>
+          <div class="space-title">Kerja Agensi &amp; Klien</div>
+          <div class="space-desc">Catatan kerja sensitif hanya hidup di Drive kantor milik pemberi kerja; dilarang disalin keluar.</div>
+        </div>
+        <div class="space-card">
+          <div class="space-num">Ruang 2 · Terpisah</div>
+          <div class="space-title">Bisnis Keluarga</div>
+          <div class="space-desc">Operasi iklan &amp; laporan marketplace B2B terisolasi penuh dari data klien agensi dan pribadi.</div>
+        </div>
+        <div class="space-card teal">
+          <div class="space-num">Ruang 3 · Sub-Ruang</div>
+          <div class="space-title">Data Pribadi</div>
+          <div class="space-desc">Dipecah menjadi sub-ruang terpisah (karier, keuangan, dll.), tiap sub-ruang dimiliki 1 agen.</div>
+        </div>
+        <div class="space-card">
+          <div class="space-num">Ruang 4 · Terkunci</div>
+          <div class="space-title">Pusat Sistem</div>
+          <div class="space-desc">Hanya menyimpan aturan dan struktur sistem; hanya boleh diubah oleh pemilik &amp; koordinator.</div>
+        </div>
+      </div>
+      <div class="cross-rule">
+        <strong>Aturan Lintas Ruang:</strong> Data hanya boleh melintasi batas ruang sebagai <strong>ringkasan umum</strong> tanpa nama klien, tanpa angka absolut, dan tanpa ID akun atau dokumen.
+      </div>
+    </div>
+
+    <!-- 2. ZDR & Memory Hygiene + Incident Protocol -->
+    <div class="two-col">
+      <div class="panel">
+        <div class="panel-head">2. Prinsip Zero Data Retention (ZDR)</div>
+        <div class="panel-body">
+          <ul class="clean">
+            <li><strong>Baca live dari sumber:</strong> agen membaca data kerja langsung dari sumber resmi dan tidak menyalinnya ke file, memori, log, atau catatan.</li>
+            <li><strong>Versi tersaring saja:</strong> Drive pribadi, mesin agen, dan memori hanya menyimpan ringkasan atau versi yang sudah disaring.</li>
+            <li><strong>Retensi sementara maks. 72 jam:</strong> file sementara kerja wajib dihapus dalam 72 jam; cadangan menggunakan <em>version history</em>, bukan duplikasi file.</li>
+            <li><strong>Kontrol eksekusi &amp; rapat:</strong> perubahan data mengikuti kebijakan izin pemilik; pesan keluar selalu berupa draf yang dikirim sendiri oleh pemilik; tidak ada perekaman rapat.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head teal">3. Kebersihan Memori, Kredensial &amp; Insiden</div>
+        <div class="panel-body">
+          <ul class="clean">
+            <li><strong>Higiene memori ketat:</strong> nol ID akun atau sheet klien, angka belanja, kode pesanan, atau handle di memori agen; disertai audit berkala dan <strong>audit retensi data bulanan</strong>.</li>
+            <li><strong>Kerahasiaan kredensial:</strong> password, OTP, cookie, token, API key, dan QR login tidak pernah ditulis, diminta, atau ditampilkan.</li>
+            <li><strong>Protokol insiden:</strong> jika data sensitif masuk ke tempat yang salah, agen wajib <strong>berhenti</strong>, melaporkan <em>apa / di mana / kapan / jenis data</em> (tanpa menyebut nilainya), lalu membersihkan.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Platform AI Opt-Out + Ad Platform Compliance -->
+    <div class="two-col">
+      <div class="optout-box">
+        <div class="optout-title">4. Opt-Out Berbagi Data AI &amp; Trade-Off</div>
+        <p>
+          Pengaturan berbagi data <strong>"improve the product"</strong> pada platform AI yang digunakan <strong>dimatikan sepenuhnya</strong> agar data kerja dan data klien tidak pernah digunakan untuk pelatihan model.
+        </p>
+        <p>
+          <strong>Trade-off yang diterima secara jujur:</strong> batas pemakaian mingguan menjadi jauh lebih ketat dibanding saat berbagi data aktif. Saya mengelolanya dengan memprioritaskan pekerjaan pemberi kerja terlebih dahulu, menjeda rutinitas non-kritis saat mendekati batas lalu mengejarnya setelah reset, serta merancang rutinitas yang lebih ramping. <strong>Privasi dan kepercayaan klien dipilih di atas kenyamanan.</strong>
+        </p>
+      </div>
+      <div class="panel">
+        <div class="panel-head">5. Kepatuhan Platform Iklan (Ad Compliance)</div>
+        <div class="panel-body">
+          <ul class="clean">
+            <li>Mematuhi <strong>rate limit</strong> dan kebijakan akses otomatis setiap platform iklan (panggilan sekuensial terukur).</li>
+            <li>Menerapkan <strong>lingkup tulis minimal</strong> sesuai kebijakan otonomi per konektor dan agen.</li>
+            <li>Perubahan platform mengikuti <strong>kebijakan persetujuan</strong>, diikuti verifikasi baca-ulang (<em>read-back</em>) dan pencatatan log.</li>
+            <li><strong>Berhenti otomatis</strong> saat terjadi error batas kuota, tanpa memaksa percobaan ulang agresif.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-cta">Demo langsung sistem agen tersedia sesuai permintaan.</div>
+    <div class="footer-page">Rifqy Hazim · Portofolio 2026 (Update Des 2026) · Halaman 6 dari 8</div>
+  </div>
+</div>
+
+<!-- ==================== HALAMAN 7: BUKTI DAMPAK - STUDI KASUS & GEN-AI ==================== -->
+<div class="page">
+  <div class="top-banner">
+    <div class="banner-left">
+      <div class="banner-name">RIFQY HAZIM HAIDAR RAMADHAN</div>
+      <div class="banner-sub">AI Agent Orchestrator · Prompt &amp; Context Engineer · Ads Operation</div>
+    </div>
+    <div class="banner-right">BUKTI DAMPAK &amp; STUDI KASUS</div>
+  </div>
+
+  <div class="inner-content" style="gap: 8.5px;">
+    <div class="page-title">
+      <span class="t-navy">BUKTI DAMPAK: </span><span class="t-teal">OPERASI IKLAN BERBASIS AI &amp; GEN-AI</span>
+    </div>
+
+    <!-- Current Role -->
+    <div class="role-hero">
+      <div class="role-hero-top">
+        <div class="role-hero-title">Ads Operation · The Circle Digital (TCD)</div>
+        <div class="role-hero-meta">Full-time · Hybrid · Nov 2026 - sekarang</div>
+      </div>
+      <p>
+        Mengelola kampanye multi-channel (<strong>Meta CPAS, Google Ads SEM/PMAX, TikTok Ads, dan Shopee Official Shop</strong>) dengan operasional Google Workspace, pengolahan data, serta eksekusi optimasi yang dijalankan bersama sistem agen AI.
+      </p>
+    </div>
+
+    <!-- Case Study 1 (Supporting Proof - AI-Driven Shopee Ads) -->
+    <div>
+      <div class="sec-head">
+        <div class="sec-title" style="font-size:9.3pt">1. Studi Kasus: Operasi Shopee Ads Berbasis AI Agent</div>
+        <div class="sec-tag">Brand Kecantikan Global · Des vs Jul-Nov (Tgl 1-29)</div>
+      </div>
+
+      <!-- AI-Driven Flow Diagram -->
+      <div class="mini-flow">
+        <div class="mini-flow-step">Data Mentah Platform<br/>(Channel / SKU / Event)</div>
+        <div class="mini-flow-arr">&rarr;</div>
+        <div class="mini-flow-step teal">Pipeline Data<br/>(Antigravity)</div>
+        <div class="mini-flow-arr">&rarr;</div>
+        <div class="mini-flow-step">Analisis &amp; Rekomendasi<br/>AI Agent</div>
+        <div class="mini-flow-arr">&rarr;</div>
+        <div class="mini-flow-step teal">Keputusan<br/>Pacing &amp; SKU</div>
+        <div class="mini-flow-arr">&rarr;</div>
+        <div class="mini-flow-step">Setup &amp; Optimasi<br/>Platform</div>
+        <div class="mini-flow-arr">&rarr;</div>
+        <div class="mini-flow-step teal">Rekor Hasil<br/>Des 2026</div>
+      </div>
+
+      <!-- 5 KPIs -->
+      <div class="kpi-row-5" style="margin-bottom: 7px;">
+        <div class="kpi-mini">
+          <div class="kpi-mini-val">+50,6%</div>
+          <div class="kpi-mini-lbl">GMV iklan (spend hampir sama +1,9%)</div>
+        </div>
+        <div class="kpi-mini">
+          <div class="kpi-mini-val teal">15,0&times; &rarr; 22,2&times;</div>
+          <div class="kpi-mini-lbl">Blended ROAS (+47,9%; ACOS 6,6%&rarr;4,5%)</div>
+        </div>
+        <div class="kpi-mini">
+          <div class="kpi-mini-val">+73,9%</div>
+          <div class="kpi-mini-lbl">10.240 pesanan (+78% = 12.091 unit)</div>
+        </div>
+        <div class="kpi-mini">
+          <div class="kpi-mini-val teal">-41,4%</div>
+          <div class="kpi-mini-lbl">CPO turun (CVR 5,5%&rarr;8,2%; CTR 4,35%&rarr;4,74%)</div>
+        </div>
+        <div class="kpi-mini">
+          <div class="kpi-mini-val">-75%</div>
+          <div class="kpi-mini-lbl">Spend SKU low-ROAS (12,6%&rarr;3,1%)</div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="chart-card">
+          <div class="chart-title">Lonjakan ROAS (Apples-to-Apples Tgl 1-29)</div>
+          <div class="chart-sub">Shopee Official Shop · Brand Kecantikan Global</div>
+          <svg viewBox="0 0 320 112" width="100%" height="102" xmlns="http://www.w3.org/2000/svg">
+            <line x1="12" y1="92" x2="308" y2="92" stroke="#0D213B" stroke-width="1.4"/>
+            <!-- Bars scaled to max 45x -> height 76px -->
+            <rect x="22" y="67" width="38" height="25" rx="3" fill="#6F95A0"/>
+            <text x="41" y="62" text-anchor="middle" font-size="8" font-weight="800" fill="#465A70">15,0x</text>
+            <text x="41" y="104" text-anchor="middle" font-size="7.2" font-weight="700" fill="#1B2838">Base Jul-Nov</text>
+
+            <rect x="82" y="55" width="38" height="37" rx="3" fill="#1E6B74"/>
+            <text x="101" y="50" text-anchor="middle" font-size="8" font-weight="800" fill="#1E6B74">22,2x</text>
+            <text x="101" y="104" text-anchor="middle" font-size="7.2" font-weight="700" fill="#1E6B74">Des 2026</text>
+
+            <rect x="142" y="62" width="38" height="30" rx="3" fill="#6F95A0"/>
+            <text x="161" y="57" text-anchor="middle" font-size="8" font-weight="800" fill="#465A70">17,5x</text>
+            <text x="161" y="104" text-anchor="middle" font-size="7.2" font-weight="700" fill="#1B2838">Mega 11.11</text>
+
+            <rect x="202" y="45" width="38" height="47" rx="3" fill="#1E6B74"/>
+            <text x="221" y="40" text-anchor="middle" font-size="8" font-weight="800" fill="#1E6B74">27,8x</text>
+            <text x="221" y="104" text-anchor="middle" font-size="7.2" font-weight="700" fill="#1E6B74">Mega 12.12</text>
+
+            <rect x="262" y="21" width="38" height="71" rx="3" fill="#0D213B"/>
+            <text x="281" y="16" text-anchor="middle" font-size="8" font-weight="800" fill="#0D213B">42,2x</text>
+            <text x="281" y="104" text-anchor="middle" font-size="7.2" font-weight="700" fill="#0D213B">Peak Harian</text>
+          </svg>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head teal">Rekor 2026 &amp; Eksekusi Berbantuan AI</div>
+          <div class="panel-body" style="font-size: 7.5pt; padding: 7px 9px;">
+            <ul class="clean">
+              <li><strong>Rekor 12.12 &amp; bulanan 2026:</strong> omzet 12.12 <strong>+69%</strong> vs 11.11 (ROAS <strong>27,8&times;</strong> dari 17,5&times;); omzet 29 hari tembus <strong>136,8%</strong> dari rekor bulan penuh sebelumnya; ROAS harian puncak <strong>42,2&times;</strong>; tembus <strong>10.000+</strong> pesanan/bln.</li>
+              <li><strong>Keputusan langsung dari olahan agen:</strong> seluruh export harian per channel/SKU/event diproses lewat pipeline data mandiri (dibangun dengan <strong>Antigravity</strong>: rekap master, per SKU, laporan otomatis) lalu dianalisis agen untuk menentukan pacing fase event (BAU, warm-up, puncak), scale hero &amp; breakout SKU, target bid/ROAS, dan katalog hygiene harian (watchlist SKU low-ROAS).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Case Study 2 (B2B Marketplace) + Gen-AI Content -->
+    <div>
+      <div class="sec-head">
+        <div class="sec-title">2. Hasil Bisnis B2B Marketplace &amp; Konten Generative AI</div>
+        <div class="sec-tag">Rekam Jejak Terverifikasi 2025 - 2026</div>
+      </div>
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-head">Marketplace B2B Geotekstil (Mei-Okt vs Jan-Mar 2026)</div>
+          <div class="panel-body" style="font-size: 7.55pt; padding: 7px 9px;">
+            <div class="metric-pills">
+              <span class="mpill">3,2&times; Omzet (+219,5%)</span>
+              <span class="mpill teal">5,82 ROAS Riil</span>
+              <span class="mpill">~24% Margin</span>
+              <span class="mpill teal">7.900+ Invoice</span>
+            </div>
+            <ul class="clean">
+              <li>Mengelola <strong>3 toko marketplace</strong> (6 dashboard Shopee &amp; Tokopedia/TikTok GMV Max, 8 kampanye); profit setelah iklan +107,6%, pembatalan 7,70%.</li>
+              <li>Ekosistem <strong>34 file / 73 tab</strong> terhubung dengan <strong>168</strong> kesalahan entri terdeteksi otomatis, alert ROAS harian, dan tutup buku Okt 2026 otomatis.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head teal">Konten Generative AI · The Social Linked (Jul-Nov 2025)</div>
+          <div class="panel-body" style="font-size: 7.55pt; padding: 7px 9px;">
+            <div style="font-size:7.4pt; font-weight:700; color:var(--navy); margin-bottom:4px;">AI Content Creator · Prompt &amp; Context Engineer</div>
+            <ul class="clean">
+              <li>Membangun pipeline produksi video generative AI end-to-end: <strong>Sora &rarr; Runway &rarr; Flow</strong>, dari konsep prompt hingga pengiriman visual akhir.</li>
+              <li>Otomasi pembuatan pitch deck, dokumen operasional, dan laporan performa terstruktur langsung dari data live Google Workspace.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-cta">Demo langsung sistem agen tersedia sesuai permintaan.</div>
+    <div class="footer-page">Rifqy Hazim · Portofolio 2026 (Update Des 2026) · Halaman 7 dari 8</div>
+  </div>
+</div>
+
+<!-- ==================== HALAMAN 8: KEAHLIAN UTAMA, STACK & PENUTUP ==================== -->
+<div class="page">
+  <div class="top-banner">
+    <div class="banner-left">
+      <div class="banner-name">RIFQY HAZIM HAIDAR RAMADHAN</div>
+      <div class="banner-sub">AI Agent Orchestrator · Prompt &amp; Context Engineer · Ads Operation</div>
+    </div>
+    <div class="banner-right">KEAHLIAN &amp; FONDASI TEKNIS</div>
+  </div>
+
+  <div class="inner-content" style="gap: 12px;">
+    <div class="page-title">
+      <span class="t-navy">KEAHLIAN UTAMA </span><span class="t-teal">&amp; STACK TEKNIS</span>
+    </div>
+
+    <div class="skill-bars">
+      <div class="skill-row">
+        <div class="skill-badge navy">01</div>
+        <div class="skill-text">
+          <strong>Otomasi Google Workspace &amp; Orkestrasi Multi-Agen AI</strong>
+          <span>Tarik data konektor API, pembaruan sheet/dokumen kontinu, ~40 rutinitas terjadwal, configurable autonomy, read-back &amp; kebijakan ZDR.</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-badge">02</div>
+        <div class="skill-text">
+          <strong>Prompt &amp; Context Engineering</strong>
+          <span>Instruksi tetap modular, skill reusable, brief mandiri subagen, laporan problem-first, source-of-truth &amp; konversi koreksi menjadi aturan.</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-badge navy">03</div>
+        <div class="skill-text">
+          <strong>Operasi Iklan Multi-Channel Berbasis AI Agent</strong>
+          <span>Meta CPAS, Google Ads (SEM/PMAX), TikTok for Business, Google Analytics &amp; Shopee Ads dengan analisis data dan eksekusi berbantuan agen.</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-badge">04</div>
+        <div class="skill-text">
+          <strong>Marketplace Growth, ROAS &amp; Analisis Profit</strong>
+          <span>Shopee Ads (Official Shop &amp; B2B), Tokopedia/TikTok GMV Max, katalog hygiene SKU, perhitungan ROAS riil berbasis invoice &amp; margin bersih.</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-badge navy">05</div>
+        <div class="skill-text">
+          <strong>Pipeline Data Mandiri, Gen-AI Video &amp; Vibe Coding</strong>
+          <span>Pipeline data Shopee Ads dengan Antigravity, produksi video Sora &rarr; Runway &rarr; Flow, serta pengembangan web &amp; utilitas internal dengan AI.</span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="sec-head">
+        <div class="sec-title">Stack Alat AI, Iklan &amp; Produktivitas</div>
+        <div class="sec-tag">Digunakan Harian di Produksi</div>
+      </div>
+      <div class="pill-wrap">
+        
+        <span class="tool-pill navy">Cursor</span>
+        <span class="tool-pill navy">Antigravity</span>
+        <span class="tool-pill navy">Google Workspace</span>
+        
+        
+        <span class="tool-pill">Gemini</span>
+        <span class="tool-pill">Meta Ads (CPAS)</span>
+        <span class="tool-pill">Google Ads (SEM/PMAX)</span>
+        <span class="tool-pill">TikTok for Business</span>
+        <span class="tool-pill">Google Analytics</span>
+        <span class="tool-pill">Shopee Ads</span>
+        <span class="tool-pill">Tokopedia/TikTok GMV Max</span>
+        <span class="tool-pill">Sora</span>
+        <span class="tool-pill">Runway</span>
+        <span class="tool-pill">Flow</span>
+        <span class="tool-pill">Canva</span>
+        <span class="tool-pill">Notion</span>
+        <span class="tool-pill">GitHub</span>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <div class="panel-head">Vibe Coding (Sejak Awal 2025)</div>
+        <div class="panel-body">
+          Pengembangan mandiri aplikasi web, pipeline data, alur kerja otomatis, dan utilitas internal dengan asisten coding AI. Situs portofolio live sejak 14 Nov 2026: <strong>rifqyhazim.vercel.app</strong>.
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head teal">Hacktiv8 Full Stack Bootcamp (Jan - Mar 2026)</div>
+        <div class="panel-body">
+          Fondasi formal rekayasa perangkat lunak full-stack yang menopang integrasi API, pengelolaan data terstruktur, keamanan kredensial, dan perancangan sistem otomasi yang andal.
+        </div>
+      </div>
+    </div>
+
+    <div class="closing-banner">
+      <div class="closing-links">
+        rifqyhazim22@gmail.com · linkedin.com/in/rifqyhazim · github.com/rifqyhazim22 · rifqyhazim.vercel.app
+      </div>
+      <div class="closing-name">RIFQY HAZIM HAIDAR RAMADHAN</div>
+      <div class="closing-role">AI Agent Orchestrator · Prompt &amp; Context Engineer · Ads Operation</div>
+      <div class="closing-cta">Demo langsung sistem agen tersedia sesuai permintaan.</div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
